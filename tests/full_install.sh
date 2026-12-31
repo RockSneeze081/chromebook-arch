@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 source ./install.sh
-VM=1 SRC=$PWD USERNAME=prueba HOST=deck PASSWORD=prueba EXTRA_OK=()
+VM=1 SRC=$PWD USERNAME=prueba HOST=deck PASSWORD='pruebañ' EXTRA_OK=()
 trap 'on_error $LINENO' ERR
 IMG=${1:-/work/disk.img}
 truncate -s 28G "$IMG"

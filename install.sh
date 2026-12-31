@@ -35,7 +35,7 @@ CORE=(base pacman archlinux-keyring linux linux-firmware intel-ucode sof-firmwar
 # Si uno de estos ya no existe con ese nombre, se salta y se apunta.
 EXTRA=(
   # Escritorio, todo manejable con el teclado
-  firefox yazi neovim fastfetch btop cava mpv imv starship fzf fd ripgrep
+  firefox firefox-i18n-es-es yazi neovim fastfetch btop cava mpv imv starship fzf fd ripgrep
   bash-completion unzip wget openssh wiremix bluetui
   noto-fonts-emoji power-profiles-daemon iio-sensor-proxy
   # Flipper, micros y buses
@@ -215,7 +215,8 @@ CONF
 install_base() {
   say "Instalando el sistema (es lo que más tarda)"
   mkdir -p "$MNT/etc"
-  echo "KEYMAP=$KEYMAP" >"$MNT/etc/vconsole.conf"
+  # XKBLAYOUT lo lee la pantalla de acceso: sin él usaría teclado americano.
+  printf 'KEYMAP=%s\nXKBLAYOUT=%s\n' "$KEYMAP" "$XKB" >"$MNT/etc/vconsole.conf"
   pacstrap -K "$MNT" "${CORE[@]}"
   write_fstab
 
@@ -406,6 +407,7 @@ main() {
   trap 'on_error $LINENO' ERR
   exec > >(tee "$LOG") 2>&1
 
+  loadkeys "$KEYMAP" 2>/dev/null || true
   say "Comprobaciones"
   check_live
   check_model

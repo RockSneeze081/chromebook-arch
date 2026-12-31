@@ -51,8 +51,8 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mod .. " + B",      hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + E",      hl.dsp.exec_cmd(terminal .. " yazi"))
-hl.bind(mod .. " + D",      hl.dsp.exec_cmd(terminal .. " deck tools"))
-hl.bind(mod .. " + H",      hl.dsp.exec_cmd(terminal .. " deck keys"))
+hl.bind(mod .. " + D",      hl.dsp.exec_cmd("kitty --class deck-panel deck tools"))
+hl.bind(mod .. " + H",      hl.dsp.exec_cmd("kitty --class deck-panel deck keys"))
 hl.bind(mod .. " + Space",  hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 hl.bind(mod .. " + S",      hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 hl.bind(mod .. " + comma",  hl.dsp.exec_cmd(ipc .. "settings-toggle"))
@@ -131,6 +131,15 @@ hl.window_rule({
   match = { class = "dev.noctalia.Noctalia" },
   float = true, size = "monitor_w*0.75 monitor_h*0.85",
 })
+
+hl.window_rule({
+  name = "deck-panel",
+  match = { class = "deck-panel" },
+  float = true, size = "980 660", center = true,
+})
+
+-- El escritorio 1 deja libre la columna de los widgets.
+hl.workspace_rule({ workspace = "1", gaps_out = { top = 10, right = 400, bottom = 10, left = 10 } })
 
 hl.layer_rule({
   name = "noctalia-no-anim",
