@@ -18,12 +18,8 @@ enable_builtin_templates = true
 builtin_ids = ["hyprland", "kitty", "gtk3", "gtk4", "btop", "cava"]
 
 [wallpaper]
-directory           = "@HOME@/.local/share/deck/wallpapers"
 transition          = ["fade"]
 transition_duration = 600
-
-[wallpaper.default]
-path = "@HOME@/.local/share/deck/wallpapers/pastel.png"
 
 [bar.main]
 position           = "top"

@@ -345,15 +345,13 @@ install_desktop() {
   share=$home/.local/share/deck
   mkdir -p "$home/.config" "$share" "$home/captures"
   cp -R "$SRC/config/." "$home/.config/"
-  cp -R "$SRC/wallpapers" "$share/"
-  cp "$SRC/config/fastfetch/ulf.txt" "$share/"
   cp "$SRC/tools.tsv" "$SRC/keys.txt" "$share/"
   install -Dm644 "$SRC/system/firefox-policies.json" "$MNT/etc/firefox/policies/policies.json"
   # shellcheck disable=SC2016
   echo 'command -v starship >/dev/null && eval "$(starship init bash)"' >>"$home/.bashrc"
   install -Dm755 "$SRC/bin/deck" "$MNT/usr/local/bin/deck"
   sed -i "s|@HOME@|/home/$USERNAME|g; s|@XKB@|$XKB|g" \
-    "$home/.config/noctalia/config.toml" "$home/.config/hypr/hyprland.lua" "$home/.config/fastfetch/config.jsonc"
+    "$home/.config/noctalia/config.toml" "$home/.config/hypr/hyprland.lua"
   run chown -R "$USERNAME:$USERNAME" "/home/$USERNAME"
 
   cat >"$MNT/etc/greetd/config.toml" <<'CONF'
@@ -422,7 +420,7 @@ main() {
     echo "    Solo minúsculas, números, - y _"
   done
   while :; do
-    ask HOST "Nombre del equipo" deck
+    ask HOST "Nombre del equipo" arch
     [[ $HOST =~ ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$ ]] && break
     echo "    Solo letras, números y guiones"
   done

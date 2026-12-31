@@ -3,22 +3,20 @@
 set -euo pipefail
 
 state=${XDG_STATE_HOME:-$HOME/.local/state}/deck
-walls=$HOME/.local/share/deck/wallpapers
 
 theme() {
   local want=${1:-next} now
   mkdir -p "$state"
-  now=$(cat "$state/theme" 2>/dev/null || echo pastel)
+  now=$(cat "$state/theme" 2>/dev/null || echo catppuccin)
   if [[ $want == next ]]; then
-    case $now in pastel) want=neon ;; neon) want=retro ;; *) want=pastel ;; esac
+    case $now in catppuccin) want=tokyo ;; tokyo) want=gruvbox ;; *) want=catppuccin ;; esac
   fi
   case $want in
-    pastel) noctalia msg color-scheme-set builtin Catppuccin ;;
-    neon)   noctalia msg color-scheme-set custom DeckNeon ;;
-    retro)  noctalia msg color-scheme-set builtin Gruvbox ;;
-    *) echo "Temas: pastel, neon, retro, next" >&2; exit 1 ;;
+    catppuccin) noctalia msg color-scheme-set builtin Catppuccin ;;
+    tokyo)      noctalia msg color-scheme-set builtin Tokyo-Night ;;
+    gruvbox)    noctalia msg color-scheme-set builtin Gruvbox ;;
+    *) echo "Temas: catppuccin, tokyo, gruvbox, next" >&2; exit 1 ;;
   esac
-  noctalia msg wallpaper-set "$walls/$want.png"
   echo "$want" >"$state/theme"
 }
 
@@ -54,5 +52,5 @@ case ${1:-} in
   theme)   theme "${2:-next}" ;;
   audio)   cd /opt/deck/audio && sudo ./setup-audio ;;
   flipper) flipper ;;
-  *) printf 'deck tools [texto]                   busca y abre una herramienta\ndeck keys                            chuleta de atajos\ndeck theme [pastel|neon|retro|next]  cambia paleta y fondo\ndeck audio                           repite el arreglo de sonido\ndeck flipper                         abre la consola del Flipper\n' ;;
+  *) printf 'deck tools [texto]                   busca y abre una herramienta\ndeck keys                            chuleta de atajos\ndeck theme [catppuccin|tokyo|gruvbox|next]  cambia la paleta\ndeck audio                           repite el arreglo de sonido\ndeck flipper                         abre la consola del Flipper\n' ;;
 esac

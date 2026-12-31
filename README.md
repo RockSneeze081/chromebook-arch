@@ -24,7 +24,7 @@ Todo se maneja con el teclado. `Super` es la tecla Buscar.
 
 - **Super + H**: chuleta con todos los atajos.
 - **Super + D**: buscador de herramientas. Escribe `433`, `uart`, `pdf`...
-- **Super + T**: tema siguiente (pastel, neón, retro).
+- **Super + T**: tema siguiente (Catppuccin, Tokyo Night, Gruvbox).
 - **Super + G**: puntero con letras, para lo que solo admite ratón.
 
 Capturas de la última prueba en la rama [`capturas`](../../tree/capturas).

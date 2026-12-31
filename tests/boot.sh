@@ -20,8 +20,8 @@ if [[ $mode == acceso ]]; then
   sleep 30; shot acceso-dentro
 else
   sleep 75; shot 0-previo; shot 1-inicio
-  hmp "sendkey meta_l-t"; sleep 7; shot 2-neon
-  hmp "sendkey meta_l-t"; sleep 7; shot 3-retro
+  hmp "sendkey meta_l-t"; sleep 7; shot 2-tokyo
+  hmp "sendkey meta_l-t"; sleep 7; shot 3-gruvbox
   hmp "sendkey meta_l-d"; sleep 5; shot 4-herramientas
   for k in 4 3 3; do hmp "sendkey $k"; sleep 1; done; sleep 1; shot 5-busca-433
   hmp "sendkey esc"; sleep 2

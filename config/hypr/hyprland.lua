@@ -63,7 +63,7 @@ hl.bind(mod .. " + L",      hl.dsp.exec_cmd(ipc .. "session lock"))
 hl.bind(mod .. " + P",      hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 hl.bind("ALT + Tab",        hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
 
--- Tema siguiente: pastel, neon, retro
+-- Tema siguiente: Catppuccin, Tokyo Night, Gruvbox
 hl.bind(mod .. " + T", hl.dsp.exec_cmd("deck theme next"))
 
 -- Ventanas
