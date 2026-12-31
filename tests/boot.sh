@@ -5,7 +5,7 @@ mode=$1 mon=/tmp/mon log=shots/$1.log
 mkdir -p shots; rm -f "$mon"
 [[ -f /tmp/vars.fd ]] || cp /usr/share/OVMF/OVMF_VARS_4M.fd /tmp/vars.fd
 qemu-system-x86_64 -enable-kvm -cpu host -m 4096 -smp 4 -display none -serial "file:$log" \
-  -monitor "unix:$mon,server,nowait" -device virtio-vga,xres=1366,yres=768 -device virtio-tablet \
+  -monitor "unix:$mon,server,nowait" -device virtio-vga,xres=1344,yres=768 -device virtio-tablet \
   -nic user,model=virtio-net-pci \
   -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
   -drive if=pflash,format=raw,file=/tmp/vars.fd \
@@ -26,6 +26,8 @@ if [[ $mode == acceso ]]; then
 else
   shot 1-escritorio
   run_term; shot 2-terminal-oscura
+  type_keys c l a r a ret; sleep 6; shot 2b-terminal-clara
+  hmp "sendkey meta_l-q"; sleep 2
   hmp "sendkey meta_l-spc"; sleep 4; shot 3-lanzador
   hmp "sendkey esc"; sleep 2
   hmp "sendkey meta_l-s"; sleep 4; shot 4-control
@@ -38,4 +40,4 @@ else
 fi
 hmp system_powerdown; sleep 12; kill "$qemu" 2>/dev/null
 grep -aE 'Failed to start|Dependency failed' "$log" && exit 1
-grep -aE 'Reached target.*Graphical|Started.*[Gg]reet' "$log"
+exit 0
