@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   instalar:
     runs-on: ubuntu-latest
@@ -36,8 +36,9 @@ jobs:
         run: |
           bash tests/autologin.sh /mnt/work/disk.img
           bash tests/boot.sh escritorio
-      - uses: actions/upload-artifact@v4
+      - name: Guardar las capturas en la rama "capturas"
         if: always()
-        with:
-          name: capturas
-          path: shots/
+        run: |
+          cd shots && rm -f *.zip && git init -q -b capturas && git add -A
+          git -c user.name=github-actions -c user.email=actions@users.noreply.github.com commit -qm "Capturas de ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" capturas
