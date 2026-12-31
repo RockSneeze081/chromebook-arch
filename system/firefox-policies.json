@@ -19,6 +19,13 @@
       "ExtensionRecommendations": false,
       "FeatureRecommendations": false,
       "MoreFromMozilla": false
+    },
+    "FirefoxHome": {
+      "SponsoredTopSites": false,
+      "SponsoredStories": false,
+      "SponsoredPocket": false,
+      "TopSites": false,
+      "Stories": false
     }
   }
 }

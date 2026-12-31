@@ -18,25 +18,20 @@ curl -fsSLO https://raw.githubusercontent.com/RockSneeze081/chromebook-arch/main
 bash install.sh
 ```
 
-## Atajos
+## Uso
 
-`Super` es la tecla Buscar.
+Todo se maneja con el teclado. `Super` es la tecla Buscar.
 
-| Tecla | Acción |
-|---|---|
-| Super + Enter | Terminal |
-| Super + Espacio | Lanzador |
-| Super + T | Tema siguiente: pastel, neón, retro |
-| Super + B / E | Navegador / archivos |
-| Super + S | Centro de control |
-| Super + Q / F / V | Cerrar / pantalla completa / flotar |
-| Super + 1..5 | Escritorios |
-| Super + P / L | Captura / bloquear |
+- **Super + H**: chuleta con todos los atajos.
+- **Super + D**: buscador de herramientas. Escribe `433`, `uart`, `pdf`...
+- **Super + T**: tema siguiente (pastel, neón, retro).
+- **Super + G**: puntero con letras, para lo que solo admite ratón.
 
-`deck` en la terminal muestra las utilidades propias.
+Capturas de la última prueba en la rama [`capturas`](../../tree/capturas).
 
 ## Seguridad
 
 - No hay contraseñas en el repositorio ni en el Flipper.
 - El disco no va cifrado.
+- Las herramientas de AUR las compila GitHub Actions en este repositorio.
 - Los scripts de audio y teclado son de [WeirdTreeThing](https://github.com/WeirdTreeThing), fijados a una revisión concreta.

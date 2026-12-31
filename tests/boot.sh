@@ -32,7 +32,7 @@ else
   hmp "sendkey meta_l-g"; sleep 3; shot 8-puntero
   hmp "sendkey esc"; sleep 1
   hmp "sendkey meta_l-b"; sleep 30; shot 9-navegador
-  hmp "sendkey meta_l-2"; sleep 2
+  hmp "sendkey meta_l-3"; sleep 2
   hmp "sendkey meta_l-e"; sleep 5; shot 10-archivos
   hmp "sendkey meta_l-s"; sleep 4; shot 11-control
 fi

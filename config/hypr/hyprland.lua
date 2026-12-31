@@ -138,6 +138,12 @@ hl.window_rule({
   float = true, size = "980 660", center = true,
 })
 
+hl.window_rule({
+  name = "navegador-en-2",
+  match = { class = "^(firefox|org.mozilla.firefox)$" },
+  workspace = "2",
+})
+
 -- El escritorio 1 deja libre la columna de los widgets.
 hl.workspace_rule({ workspace = "1", gaps_out = { top = 10, right = 400, bottom = 10, left = 10 } })
 
