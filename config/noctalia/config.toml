@@ -6,7 +6,7 @@ polkit_agent         = true
 lang                 = "es"
 
 [shell.panel]
-transparency_mode = "soft"
+transparency_mode = "solid"
 
 [theme]
 mode           = "light"
@@ -36,17 +36,33 @@ padding            = 0
 widget_spacing     = 8
 capsule            = true
 capsule_fill       = "surface"
-capsule_opacity    = 0.94
+capsule_opacity    = 1.0
 capsule_border     = "outline_variant"
 start  = ["launcher", "workspaces", "active_window"]
 center = ["notifications"]
-end    = ["media", "tray", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+end    = ["visualizador", "media", "tray", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+
+# Barras de la música: solo salen cuando suena algo.
+[widget.visualizador]
+type     = "audio_visualizer"
+width    = 72
+bands    = 16
+mirrored = false
+centered = true
+color_1  = "primary"
+color_2  = "primary"
+
+[lockscreen]
+blur_intensity      = 0.0
+tint_intensity      = 0.0
+transition          = ["fade"]
+transition_duration = 600
 
 [dock]
 enabled            = true
 position           = "bottom"
 icon_size          = 36
-background_opacity = 0.9
+background_opacity = 1.0
 radius             = 16
 border_width       = 1.0
 margin_edge        = 8
@@ -72,7 +88,7 @@ widget_order   = ["clock", "date"]
 [desktop_widgets.widget.clock]
 type       = "clock"
 cx         = 683.0
-cy         = 140.0
+cy         = 114.0
 box_width  = 340.0
 box_height = 110.0
 [desktop_widgets.widget.clock.settings]
@@ -85,7 +101,7 @@ center_text = true
 [desktop_widgets.widget.date]
 type       = "clock"
 cx         = 683.0
-cy         = 212.0
+cy         = 172.0
 box_width  = 340.0
 box_height = 26.0
 [desktop_widgets.widget.date.settings]

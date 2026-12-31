@@ -27,6 +27,27 @@ echo "=== Hyprland"
 run runuser -l prueba -c 'XDG_RUNTIME_DIR=/tmp Hyprland --verify-config -c ~/.config/hypr/hyprland.lua'
 echo "=== Noctalia"
 run runuser -l prueba -c 'noctalia config validate'
+echo "=== Personaje (con rectángulos de colores en lugar de imágenes)"
+echo 'prueba ALL=(ALL) NOPASSWD: ALL' >"$MNT/etc/sudoers.d/99-ci"
+cat >"$MNT/tmp/p.py" <<'PY'
+import os, zipfile
+from PIL import Image
+h = os.path.expanduser("~")
+os.chdir(h)
+v = (0, 255, 0)
+Image.new("RGB", (394, 630), v).save("pegatina.png")
+Image.new("RGB", (600, 600), v).save("avatar.png")
+Image.new("RGB", (128, 128), v).save("cara.png")
+f = Image.open(h + "/.local/share/deck/fondos/cerezo.png").convert("RGB").resize((1366, 768))
+f.paste(v, (0, 453, 197, 768))
+f.save("acceso.png")
+with zipfile.ZipFile("personaje.zip", "w") as z:
+    for n in ("pegatina", "avatar", "cara", "acceso"):
+        z.write(n + ".png")
+        os.remove(n + ".png")
+PY
+run runuser -l prueba -c 'python /tmp/p.py && deck personaje'
+run runuser -l prueba -c 'noctalia config validate'
 echo "=== Herramientas del menú"
 lacking=0
 while IFS=$'\t' read -r name _ cmd _; do

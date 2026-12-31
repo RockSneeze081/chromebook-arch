@@ -1,0 +1,20 @@
+format = "$directory$git_branch$git_status$python$cmd_duration$line_break${env_var.CARA_BIEN}${env_var.CARA_MAL}"
+
+[directory]
+style = "bold #f4a7c0"
+
+[git_branch]
+symbol = " "
+style  = "#ffc0d3"
+
+[git_status]
+style = "#ffc0d3"
+
+[cmd_duration]
+style = "#8f9bad"
+
+[env_var.CARA_BIEN]
+format = "[$env_value](bold #f4a7c0) "
+
+[env_var.CARA_MAL]
+format = "[$env_value](bold #f2788f) "

@@ -7,6 +7,7 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("noctalia")
+  hl.exec_cmd("sh -c 'sleep 2; exec kitty --class deck-inicio deck hola'")
   -- La primera vez el tema aún no existe: se recarga cuando ya está creado.
   hl.exec_cmd("sh -c 'sleep 5; hyprctl reload'")
 end)
@@ -32,6 +33,7 @@ hl.config({
   },
   animations = { enabled = true },
   dwindle    = { preserve_split = true },
+  cursor     = { enable_hyprcursor = false }, -- si no, el puntero sale azul
   misc       = { disable_hyprland_logo = true, force_default_wallpaper = 0 },
   input = {
     kb_layout = "@XKB@",
@@ -134,6 +136,13 @@ hl.window_rule({
   name = "deck-panel",
   match = { class = "deck-panel" },
   float = true, size = "980 660", center = true,
+})
+
+-- La terminal del arranque deja ver el reloj y la esquina izquierda.
+hl.window_rule({
+  name = "deck-inicio",
+  match = { class = "deck-inicio" },
+  float = true, size = "860 470", move = "monitor_w-872 214",
 })
 
 hl.window_rule({

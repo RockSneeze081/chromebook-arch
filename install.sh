@@ -371,11 +371,12 @@ install_desktop() {
   share=$home/.local/share/deck
   mkdir -p "$home/.config" "$share" "$home/captures"
   cp -R "$SRC/config/." "$home/.config/"
-  cp "$SRC/tools.tsv" "$SRC/keys.txt" "$share/"
+  cp "$SRC/tools.tsv" "$SRC/keys.txt" "$SRC/system/prompt.bash" \
+    "$SRC/system/personaje.toml" "$SRC/system/personaje.jsonc" "$share/"
   install_look "$share"
   install -Dm644 "$SRC/system/firefox-policies.json" "$MNT/etc/firefox/policies/policies.json"
   # shellcheck disable=SC2016
-  echo 'command -v starship >/dev/null && eval "$(starship init bash)"' >>"$home/.bashrc"
+  echo 'source ~/.local/share/deck/prompt.bash' >>"$home/.bashrc"
   install -Dm755 "$SRC/bin/deck" "$MNT/usr/local/bin/deck"
   sed -i "s|@HOME@|/home/$USERNAME|g; s|@XKB@|$XKB|g" \
     "$home/.config/noctalia/config.toml" "$home/.config/hypr/hyprland.lua"
@@ -392,6 +393,10 @@ CONF
   run test -x /usr/bin/noctalia-greeter-session || die "No encuentro la pantalla de acceso."
   run systemd-tmpfiles --create noctalia-greeter.conf || true
   run noctalia-greeter-apply-appearance --setup-system || warn "la pantalla de acceso usará su aspecto por defecto"
+  install -Dm644 "$SRC/system/greeter.toml" "$MNT/var/lib/noctalia-greeter/greeter.toml"
+  sed -i "s|@USER@|$USERNAME|g; s|@XKB@|$XKB|g" "$MNT/var/lib/noctalia-greeter/greeter.toml"
+  install -m644 "$share/fondos/cerezo.png" "$MNT/var/lib/noctalia-greeter/fondo.png" || true
+  run chown -R greeter: /var/lib/noctalia-greeter || true
 
   run runuser -u "$USERNAME" -- noctalia config validate ||
     warn "Noctalia avisa de algo en su configuración (mira el registro)"

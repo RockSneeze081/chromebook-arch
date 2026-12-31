@@ -1,0 +1,38 @@
+[user]
+default = "@USER@"
+
+[appearance]
+scheme = "Synced"
+hide_logo = true
+scheme_selector_position = "hidden"
+theme_mode = "light"
+font_family = "JetBrainsMono Nerd Font"
+
+[appearance.palette]
+primary = "#e05a8a"
+on_primary = "#ffffff"
+secondary = "#5f8f9c"
+on_secondary = "#ffffff"
+tertiary = "#e8866f"
+on_tertiary = "#ffffff"
+error = "#c93a5b"
+on_error = "#ffffff"
+surface = "#fffafb"
+on_surface = "#3d495b"
+surface_variant = "#fde8ee"
+on_surface_variant = "#697f90"
+outline = "#f4c3d0"
+shadow = "#d9a3b4"
+hover = "#fbd5e0"
+on_hover = "#3d495b"
+
+[appearance.wallpaper]
+path = "/var/lib/noctalia-greeter/fondo.png"
+fill_mode = "crop"
+
+[cursor]
+theme = "catppuccin-latte-pink-cursors"
+size = 24
+
+[keyboard]
+layout = "@XKB@"

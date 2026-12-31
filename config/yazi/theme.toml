@@ -1,0 +1,29 @@
+# Rosa sobre la terminal oscura
+[mgr]
+cwd = { fg = "#f4a7c0", bold = true }
+
+[mode]
+normal_main = { fg = "#2b3443", bg = "#f4a7c0", bold = true }
+normal_alt  = { fg = "#f4a7c0", bg = "#3d495b" }
+select_main = { fg = "#2b3443", bg = "#ffc0d3", bold = true }
+select_alt  = { fg = "#ffc0d3", bg = "#3d495b" }
+unset_main  = { fg = "#2b3443", bg = "#f2788f", bold = true }
+unset_alt   = { fg = "#f2788f", bg = "#3d495b" }
+
+[filetype]
+rules = [
+  { mime = "**/image/*", fg = "#f3c98b" },
+  { mime = "**/{audio,video}/*", fg = "#ffc0d3" },
+  { mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma}", fg = "#f2788f" },
+  { mime = "**/application/{pdf,doc,rtf}", fg = "#8ccbd3" },
+  { url = "*", is = "orphan", bg = "#f2788f" },
+  { url = "*", is = "exec", fg = "#9fd6b0" },
+  { url = "*/", fg = "#f4a7c0" },
+]
+
+[icon]
+dirs = []
+prepend_conds = [
+  { if = "dir & hovered", text = "󰝰", fg = "#f4a7c0" },
+  { if = "dir", text = "󰉋", fg = "#f4a7c0" },
+]

@@ -6,7 +6,7 @@ mkdir -p shots; rm -f "$mon"
 [[ -f /tmp/vars.fd ]] || cp /usr/share/OVMF/OVMF_VARS_4M.fd /tmp/vars.fd
 qemu-system-x86_64 -enable-kvm -cpu host -m 4096 -smp 4 -display none -serial "file:$log" \
   -monitor "unix:$mon,server,nowait" -device virtio-vga,xres=1344,yres=768 -device virtio-tablet \
-  -nic user,model=virtio-net-pci \
+  -nic user,model=virtio-net-pci -audiodev none,id=a -device intel-hda -device hda-duplex,audiodev=a \
   -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
   -drive if=pflash,format=raw,file=/tmp/vars.fd \
   -drive file=/mnt/work/disk.img,format=raw,if=virtio &
@@ -24,19 +24,20 @@ if [[ $mode == acceso ]]; then
   type_keys p r u e b a semicolon ret
   sleep 30; shot acceso-dentro
 else
-  shot 1-escritorio
-  run_term; shot 2-terminal-oscura
-  type_keys c l a r a ret; sleep 6; shot 2b-terminal-clara
+  shot 1-al-entrar
+  type_keys c d spc slash t m p ret l s spc slash n o ret; sleep 2; shot 2-caritas
+  type_keys m u s i c a ret; sleep 8
+  hmp "sendkey meta_l-q"; sleep 3; shot 3-escritorio-con-musica
+  hmp "sendkey meta_l-spc"; sleep 4; shot 4-lanzador
+  hmp "sendkey esc"; sleep 2
+  hmp "sendkey meta_l-s"; sleep 4; shot 5-control
+  hmp "sendkey esc"; sleep 2
   hmp "sendkey meta_l-q"; sleep 2
-  hmp "sendkey meta_l-spc"; sleep 4; shot 3-lanzador
+  hmp "sendkey meta_l-d"; sleep 4; shot 6-herramientas
   hmp "sendkey esc"; sleep 2
-  hmp "sendkey meta_l-s"; sleep 4; shot 4-control
-  hmp "sendkey esc"; sleep 2
-  hmp "sendkey meta_l-q"; sleep 2
-  hmp "sendkey meta_l-d"; sleep 4; shot 5-herramientas
-  hmp "sendkey esc"; sleep 2
-  hmp "sendkey meta_l-e"; sleep 4; shot 6-archivos
-  hmp "sendkey meta_l-b"; sleep 25; shot 7-navegador
+  hmp "sendkey meta_l-e"; sleep 4; shot 7-archivos
+  hmp "sendkey meta_l-b"; sleep 25; shot 8-navegador
+  hmp "sendkey meta_l-l"; sleep 6; shot 9-bloqueo
 fi
 hmp system_powerdown; sleep 12; kill "$qemu" 2>/dev/null
 grep -aE 'Failed to start|Dependency failed' "$log" && exit 1

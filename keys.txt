@@ -29,3 +29,5 @@
 
  PDF (zathura)       j k desplazar   J K página   / buscar   + - zoom   s ancho   q salir
  Dentro de paneles   flechas, Enter y Tab         Fila superior con Buscar   F1..F10
+
+ La terminal del arranque flota: Super V la encaja, Super Q la cierra.

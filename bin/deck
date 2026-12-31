@@ -1,23 +1,34 @@
 #!/usr/bin/env bash
-# Utilidades del Chromebook: tools, keys, theme, audio, flipper
+# Utilidades del Chromebook: tools, keys, personaje, audio, flipper
 set -euo pipefail
 
-state=${XDG_STATE_HOME:-$HOME/.local/state}/deck
-
-theme() {
-  local want=${1:-next} now
-  mkdir -p "$state"
-  now=$(cat "$state/theme" 2>/dev/null || echo catppuccin)
-  if [[ $want == next ]]; then
-    case $now in catppuccin) want=tokyo ;; tokyo) want=gruvbox ;; *) want=catppuccin ;; esac
+# Pone tu personaje en todos sus sitios. Las imágenes no están en el repositorio:
+# salen de un .zip con pegatina.png, avatar.png, cara.png y acceso.png.
+personaje() {
+  local zip=${1:-} dir=$HOME/.local/share/deck/personaje f tmp
+  if [[ -z $zip ]]; then
+    zip=$(find "$HOME" -maxdepth 2 -name 'personaje*.zip' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -n1 | cut -d' ' -f2-)
   fi
-  case $want in
-    catppuccin) noctalia msg color-scheme-set builtin Catppuccin ;;
-    tokyo)      noctalia msg color-scheme-set builtin Tokyo-Night ;;
-    gruvbox)    noctalia msg color-scheme-set builtin Gruvbox ;;
-    *) echo "Temas: catppuccin, tokyo, gruvbox, next" >&2; exit 1 ;;
-  esac
-  echo "$want" >"$state/theme"
+  [[ -f $zip ]] || { echo "No encuentro personaje.zip. Descárgalo y repite: deck personaje [archivo.zip]" >&2; exit 1; }
+  tmp=$(mktemp -d)
+  unzip -qo "$zip" -d "$tmp"
+  for f in pegatina avatar cara acceso; do
+    [[ -f $tmp/$f.png ]] || { echo "Al zip le falta $f.png" >&2; rm -rf "$tmp"; exit 1; }
+  done
+  mkdir -p "$dir"
+  cp "$tmp"/{pegatina,avatar,cara,acceso}.png "$dir/"
+  rm -rf "$tmp"
+  sed "s|@DIR@|$dir|g" "$HOME/.local/share/deck/personaje.toml" >"$HOME/.config/noctalia/personaje.toml"
+  sed "s|@DIR@|$dir|g" "$HOME/.local/share/deck/personaje.jsonc" >"$HOME/.config/fastfetch/config.jsonc"
+  echo "Para la pantalla de acceso hace falta tu contraseña."
+  sudo install -m644 "$dir/acceso.png" /var/lib/noctalia-greeter/fondo.png
+  echo "Hecho."
+}
+
+# Lo que sale al entrar.
+hola() {
+  fastfetch || true
+  exec bash
 }
 
 # Abre la consola serie del Flipper.
@@ -49,8 +60,9 @@ tools() {
 case ${1:-} in
   tools)   tools "${2:-}" ;;
   keys)    less -R "$HOME/.local/share/deck/keys.txt" ;;
-  theme)   theme "${2:-next}" ;;
+  personaje) personaje "${2:-}" ;;
+  hola)    hola ;;
   audio)   cd /opt/deck/audio && sudo ./setup-audio ;;
   flipper) flipper ;;
-  *) printf 'deck tools [texto]                   busca y abre una herramienta\ndeck keys                            chuleta de atajos\ndeck theme [catppuccin|tokyo|gruvbox|next]  cambia la paleta\ndeck audio                           repite el arreglo de sonido\ndeck flipper                         abre la consola del Flipper\n' ;;
+  *) printf 'deck tools [texto]                   busca y abre una herramienta\ndeck keys                            chuleta de atajos\ndeck personaje [archivo.zip]         pone las imágenes de tu personaje\ndeck audio                           repite el arreglo de sonido\ndeck flipper                         abre la consola del Flipper\n' ;;
 esac
