@@ -29,7 +29,7 @@ echo "=== Noctalia"
 run runuser -l prueba -c 'noctalia config validate'
 echo "=== Personaje (con rectángulos de colores en lugar de imágenes)"
 echo 'prueba ALL=(ALL) NOPASSWD: ALL' >"$MNT/etc/sudoers.d/99-ci"
-cat >"$MNT/tmp/p.py" <<'PY'
+cat >"$MNT/opt/ci.py" <<'PY'
 import os, zipfile
 from PIL import Image
 h = os.path.expanduser("~")
@@ -46,7 +46,7 @@ with zipfile.ZipFile("personaje.zip", "w") as z:
         z.write(n + ".png")
         os.remove(n + ".png")
 PY
-run runuser -l prueba -c 'python /tmp/p.py && deck personaje'
+run runuser -l prueba -c 'python /opt/ci.py && deck personaje'
 run runuser -l prueba -c 'noctalia config validate'
 echo "=== Herramientas del menú"
 lacking=0
