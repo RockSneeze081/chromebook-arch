@@ -24,7 +24,7 @@ SRC=""
 WARNINGS=()
 
 # Sin estos paquetes no hay sistema: si falta uno, se para antes de borrar.
-CORE=(base linux linux-firmware intel-ucode sof-firmware btrfs-progs dosfstools
+CORE=(base pacman archlinux-keyring linux linux-firmware intel-ucode sof-firmware btrfs-progs dosfstools
   networkmanager sudo git base-devel zram-generator python nano man-db
   hyprland noctalia noctalia-greeter greetd kitty
   pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber alsa-utils alsa-ucm-conf
@@ -35,9 +35,9 @@ CORE=(base linux linux-firmware intel-ucode sof-firmware btrfs-progs dosfstools
 # Si uno de estos ya no existe con ese nombre, se salta y se apunta.
 EXTRA=(firefox thunar fastfetch btop cava mpv imv unzip openssh wget
   noto-fonts-emoji power-profiles-daemon iio-sensor-proxy
-  qflipper esptool python-pipx tio openocd
+  qflipper esptool python-pipx picocom openocd
   wireshark-qt nmap tcpdump aircrack-ng iw usbutils
-  rtl-sdr inspectrum fldigi)
+  rtl-sdr inspectrum)
 
 say()  { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$*"; }
 ok()   { printf '    \033[32m%s\033[0m\n' "$*"; }
@@ -332,6 +332,20 @@ CONF
   fi
 }
 
+# gpg-agent se queda vivo tras usar pacman e impide desmontar.
+unmount_all() {
+  run gpgconf --homedir /etc/pacman.d/gnupg --kill all || true
+  sync
+  local _
+  for _ in 1 2 3 4 5; do
+    umount -R "$MNT" 2>/dev/null && return
+    sleep 2
+  done
+  warn "algo sigue usando el disco; lo suelto igualmente"
+  umount -Rl "$MNT"
+  sync
+}
+
 finish() {
   say "Limpiando"
   run bash -c 'rm -rf /var/cache/pacman/pkg/*'
@@ -339,8 +353,7 @@ finish() {
     printf '\n    Avisos:\n'; printf '    - %s\n' "${WARNINGS[@]}"
   fi
   install -Dm644 "$LOG" "$MNT/var/log/deck-install.log" 2>/dev/null || true
-  sync
-  umount -R "$MNT"
+  unmount_all
   say "Listo. Quita el USB cuando se apague la pantalla."
   read -rp "    Pulsa Enter para reiniciar " </dev/tty
   reboot

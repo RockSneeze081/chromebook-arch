@@ -28,4 +28,6 @@ run runuser -l prueba -c 'noctalia config validate'
 echo "=== Espacio"; df -h "$MNT"
 run bash -c 'rm -rf /var/cache/pacman/pkg/*'; sync; df -h "$MNT"
 printf 'Avisos: %s\n' "${WARNINGS[@]:-ninguno}"
-umount -R "$MNT"; losetup -d "$DISK"
+unmount_all; losetup -d "$DISK"
+# Los extras tienen que haberse instalado.
+if printf '%s\n' "${WARNINGS[@]}" | grep -E "no se ha instalado|lote de extras"; then exit 1; fi

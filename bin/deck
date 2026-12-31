@@ -28,7 +28,8 @@ flipper() {
   port=$(find /dev/serial/by-id -name '*Flipper*' 2>/dev/null | head -n1 || true)
   [[ -n $port ]] || { echo "No veo ningún Flipper por USB." >&2; exit 1; }
   echo "Flipper en $(readlink -f "$port")"
-  exec tio "$port"
+  echo "Para salir: Ctrl+A y luego Ctrl+X"
+  exec picocom -b 230400 "$port"
 }
 
 case ${1:-} in
