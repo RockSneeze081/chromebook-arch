@@ -1,5 +1,8 @@
 name: prueba
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -12,13 +15,16 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq zsh lua5.4 qemu-system-x86 ovmf
           shellcheck install.sh bin/deck
+          awk -F'\t' 'NF && !/^#/ && NF!=4 {print "tools.tsv mal: " $0; e=1} END{exit e}' tools.tsv
           sudo bash tests/unit.sh
           lua5.4 tests/hypr_stub.lua config/hypr/hyprland.lua
           sed -n 's/^STRING //p' flipper/instalar_arch.txt > /tmp/p && zsh -n /tmp/p
       - name: Instalar Arch en un disco virtual
         run: |
           sudo mkdir -p /mnt/work
+          df -h /mnt
           sudo docker run --rm --privileged -v "$PWD:/repo" -v /mnt/work:/work -v /dev:/dev archlinux:latest bash -c '
+            cat /etc/pacman.conf | grep -n NoExtract; sed -i /NoExtract/d /etc/pacman.conf
             pacman -Syu --noconfirm --needed arch-install-scripts btrfs-progs dosfstools gptfdisk parted git >/dev/null &&
             bash /repo/tests/full_install.sh /work/disk.img'
       - name: Arrancarlo

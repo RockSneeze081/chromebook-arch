@@ -1,0 +1,39 @@
+name: paquetes de AUR
+on:
+  push:
+    branches: [main]
+    paths: ["packages/**", ".github/workflows/packages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: |
+          mkdir -p out && chmod 777 out
+          docker run --rm -v "$PWD:/repo:ro" -v "$PWD/out:/out" archlinux:latest bash -ec '
+            pacman -Syu --noconfirm --needed base-devel git sudo
+            sed -i "s/^OPTIONS=.*/OPTIONS=(strip docs !libtool !staticlibs emptydirs zipman purge !debug lto)/; s/^#MAKEFLAGS=.*/MAKEFLAGS=-j4/" /etc/makepkg.conf
+            useradd -m b; echo "b ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/b
+            sudo -u b bash -c "cd ~ && git clone -q https://aur.archlinux.org/yay-bin.git && cd yay-bin && makepkg -si --noconfirm"
+            grep -vx yay /repo/packages/aur.txt | while read -r p; do
+              sudo -u b yay -S --noconfirm --needed "$p" </dev/null && echo "BIEN $p" || echo "FALLO $p"
+            done
+            cp -r /repo/packages/wl-kbptr /home/b/wl-kbptr && chown -R b /home/b/wl-kbptr
+            sudo -u b bash -c "cd ~/wl-kbptr && makepkg -s --noconfirm" && echo "BIEN wl-kbptr" || echo "FALLO wl-kbptr"
+            find /home/b -name "*.pkg.tar.zst" ! -name "*-debug-*" -exec cp {} /out/ \;
+          ' 2>&1 | tee build.log | grep -vE '^\[ *[0-9]+%\]'
+          grep -E '^(BIEN|FALLO)' build.log
+          ! grep -q '^FALLO' build.log
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out && sudo chown -R "$USER" . && ls -la
+          sha256sum -- *.pkg.tar.zst > SHA256SUMS && tar cf ../aur.tar -- *
+          cd .. && gh release view paquetes >/dev/null 2>&1 || gh release create paquetes -t "Paquetes de AUR" -n "Compilados por GitHub Actions para el instalador."
+          gh release upload paquetes aur.tar --clobber

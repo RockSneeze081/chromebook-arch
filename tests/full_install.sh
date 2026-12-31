@@ -16,6 +16,7 @@ udevadm() { :; }
 prepare_pacman
 partition
 install_base
+install_aur
 configure_system
 chromebook_fixes
 install_desktop
@@ -25,9 +26,18 @@ echo "=== Hyprland"
 run runuser -l prueba -c 'XDG_RUNTIME_DIR=/tmp Hyprland --verify-config -c ~/.config/hypr/hyprland.lua'
 echo "=== Noctalia"
 run runuser -l prueba -c 'noctalia config validate'
+echo "=== Herramientas del menú"
+lacking=0
+while IFS=$'\t' read -r name _ cmd _; do
+  [[ $name && $name != \#* ]] || continue
+  bin=${cmd%% *}
+  [[ $bin == sudo ]] && bin=$(cut -d' ' -f2 <<<"$cmd")
+  run runuser -l prueba -c "PATH=\$PATH:~/.local/bin command -v $bin" >/dev/null </dev/null || { echo "FALTA $name ($bin)"; lacking=1; }
+done <tools.tsv
+(( lacking == 0 )) && echo "todas presentes"
 echo "=== Espacio"; df -h "$MNT"
 run bash -c 'rm -rf /var/cache/pacman/pkg/*'; sync; df -h "$MNT"
 printf 'Avisos: %s\n' "${WARNINGS[@]:-ninguno}"
 unmount_all; losetup -d "$DISK"
 # Los extras tienen que haberse instalado.
-if printf '%s\n' "${WARNINGS[@]}" | grep -E "no se ha instalado|lote de extras"; then exit 1; fi
+if (( lacking )) || printf '%s\n' "${WARNINGS[@]}" | grep -E "no se ha|no he podido|lote de extras"; then exit 1; fi

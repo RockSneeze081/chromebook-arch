@@ -1,0 +1,14 @@
+# Compilación sin OpenCV: la cuadrícula no lo necesita y ahorra cientos de MB.
+pkgname=wl-kbptr
+pkgver=0.4.1
+pkgrel=1
+pkgdesc="Mueve el puntero con el teclado en Wayland"
+arch=(x86_64)
+url="https://github.com/moverest/wl-kbptr"
+license=(GPL-3.0-only)
+depends=(cairo libxkbcommon wayland pixman)
+makedepends=(git meson wayland-protocols)
+source=("git+$url.git#tag=v$pkgver")
+sha256sums=(SKIP)
+build() { arch-meson wl-kbptr build -Dopencv=disabled; meson compile -C build; }
+package() { meson install -C build --destdir "$pkgdir"; }

@@ -1,0 +1,32 @@
+ ATAJOS                                        Super = tecla Buscar      (q para salir)
+
+ ABRIR                                         VENTANAS
+ Super Enter     terminal                      Super flechas        cambiar de ventana
+ Super Espacio   lanzador de apps              Super Mayús flechas  mover la ventana
+ Super D         buscador de herramientas      Super R              tamaño: flechas, Esc
+ Super B         navegador                     Super F              pantalla completa
+ Super E         archivos                      Super V              flotar
+ Super H         esta chuleta                  Super J              girar el reparto
+                                               Super Q              cerrar
+ SISTEMA                                       Alt Tab              selector de ventanas
+ Super S         centro de control
+ Super ,         ajustes                       ESCRITORIOS
+ Super T         tema siguiente                Super 1..5           ir a un escritorio
+ Super W         fondos                        Super Mayús 1..5     llevar la ventana
+ Super C         portapapeles                  Super Tab            volver al anterior
+ Super P         captura de pantalla
+ Super L         bloquear                      PUNTERO SIN RATÓN
+ Super Esc       apagar o reiniciar            Super G   letras para saltar y pulsar
+                                               Super M   flechas mueven, Mayús fino,
+                                                         Enter clic, Espacio clic derecho,
+                                                         RePág/AvPág desplazan, Esc salir
+
+ NAVEGADOR (Vimium)                            ARCHIVOS (yazi)
+ f     letras para abrir enlaces               flechas   moverse y entrar
+ j k   bajar y subir                           Espacio   seleccionar
+ o     abrir dirección o marcador              y x p     copiar, cortar, pegar
+ T     buscar pestaña                          /         buscar      q  salir
+ ?     ayuda
+
+ PDF (zathura)       j k desplazar   J K página   / buscar   + - zoom   s ancho   q salir
+ Dentro de paneles   flechas, Enter y Tab         Fila superior con Buscar   F1..F10

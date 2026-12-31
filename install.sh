@@ -33,11 +33,23 @@ CORE=(base pacman archlinux-keyring linux linux-firmware intel-ucode sof-firmwar
   noto-fonts ttf-jetbrains-mono-nerd)
 
 # Si uno de estos ya no existe con ese nombre, se salta y se apunta.
-EXTRA=(firefox thunar fastfetch btop cava mpv imv unzip openssh wget
+EXTRA=(
+  # Escritorio, todo manejable con el teclado
+  firefox yazi neovim fastfetch btop cava mpv imv starship fzf fd ripgrep
+  bash-completion unzip wget openssh wiremix bluetui
   noto-fonts-emoji power-profiles-daemon iio-sensor-proxy
-  qflipper esptool python-pipx picocom openocd
-  wireshark-qt nmap tcpdump aircrack-ng iw usbutils
-  rtl-sdr inspectrum)
+  # Flipper, micros y buses
+  qflipper esptool platformio-core arduino-cli python-pipx picocom openocd
+  avrdude flashrom gdb sigrok-cli pulseview
+  # Radio y señales
+  rtl-sdr hackrf soapyrtlsdr gnuradio gnuradio-osmosdr gqrx inspectrum urh
+  rtl_433 multimon-ng sox
+  # Redes y reversing
+  wireshark-qt termshark nmap tcpdump kismet aircrack-ng hcxtools hcxdumptool
+  hashcat bettercap mitmproxy iw usbutils binwalk radare2 ghidra
+  # Estudio
+  zathura zathura-pdf-poppler xournalpp libqalculate tectonic typst
+  jupyterlab python-numpy python-scipy python-matplotlib python-sympy)
 
 say()  { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$*"; }
 ok()   { printf '    \033[32m%s\033[0m\n' "$*"; }
@@ -204,6 +216,20 @@ install_base() {
   fi
 }
 
+# Paquetes de AUR compilados en GitHub, para no tener al Celeron horas compilando.
+install_aur() {
+  say "Instalando las herramientas de radio de AUR"
+  local dir=$MNT/root/aur
+  mkdir -p "$dir"
+  if curl -fsSL "https://github.com/$REPO/releases/download/paquetes/aur.tar" | tar x -C "$dir" &&
+    (cd "$dir" && sha256sum -c --quiet SHA256SUMS); then
+    run bash -c 'pacman -U --noconfirm --needed /root/aur/*.pkg.tar.zst' || warn "no se han instalado las herramientas de AUR"
+  else
+    warn "no he podido descargar las herramientas de AUR"
+  fi
+  rm -rf "$dir"
+}
+
 configure_system() {
   say "Configurando el sistema"
   ln -sf "/usr/share/zoneinfo/$TZONE" "$MNT/etc/localtime"
@@ -224,7 +250,10 @@ vm.page-cluster = 0
 CONF
 
   run useradd -m -G wheel,uucp,video -s /bin/bash "$USERNAME"
-  run getent group wireshark >/dev/null && run usermod -aG wireshark "$USERNAME"
+  local group
+  for group in wireshark kismet; do
+    if run getent group "$group" >/dev/null; then run usermod -aG "$group" "$USERNAME"; fi
+  done
   printf '%s:%s\n' "$USERNAME" "$PASSWORD" | run chpasswd
   run passwd -l root
   echo '%wheel ALL=(ALL:ALL) ALL' >"$MNT/etc/sudoers.d/10-wheel"
@@ -307,6 +336,10 @@ install_desktop() {
   cp -R "$SRC/config/." "$home/.config/"
   cp -R "$SRC/wallpapers" "$share/"
   cp "$SRC/config/fastfetch/ulf.txt" "$share/"
+  cp "$SRC/tools.tsv" "$SRC/keys.txt" "$share/"
+  install -Dm644 "$SRC/system/firefox-policies.json" "$MNT/etc/firefox/policies/policies.json"
+  # shellcheck disable=SC2016
+  echo 'command -v starship >/dev/null && eval "$(starship init bash)"' >>"$home/.bashrc"
   install -Dm755 "$SRC/bin/deck" "$MNT/usr/local/bin/deck"
   sed -i "s|@HOME@|/home/$USERNAME|g; s|@XKB@|$XKB|g" \
     "$home/.config/noctalia/config.toml" "$home/.config/hypr/hyprland.lua" "$home/.config/fastfetch/config.jsonc"
@@ -392,6 +425,7 @@ main() {
 
   partition
   install_base
+  install_aur
   configure_system
   copy_wifi
   chromebook_fixes

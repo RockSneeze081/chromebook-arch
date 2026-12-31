@@ -50,10 +50,15 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 -- Aplicaciones
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mod .. " + B",      hl.dsp.exec_cmd("firefox"))
-hl.bind(mod .. " + E",      hl.dsp.exec_cmd("thunar"))
+hl.bind(mod .. " + E",      hl.dsp.exec_cmd(terminal .. " yazi"))
+hl.bind(mod .. " + D",      hl.dsp.exec_cmd(terminal .. " deck tools"))
+hl.bind(mod .. " + H",      hl.dsp.exec_cmd(terminal .. " deck keys"))
 hl.bind(mod .. " + Space",  hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 hl.bind(mod .. " + S",      hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 hl.bind(mod .. " + comma",  hl.dsp.exec_cmd(ipc .. "settings-toggle"))
+hl.bind(mod .. " + C",      hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
+hl.bind(mod .. " + W",      hl.dsp.exec_cmd(ipc .. "panel-toggle wallpaper"))
+hl.bind(mod .. " + Escape", hl.dsp.exec_cmd(ipc .. "panel-toggle session"))
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd(ipc .. "session lock"))
 hl.bind(mod .. " + P",      hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 hl.bind("ALT + Tab",        hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
@@ -78,6 +83,38 @@ for i = 1, 5 do
   hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
+hl.bind(mod .. " + Tab", hl.dsp.focus({ workspace = "previous" }))
+
+-- Cambiar el tamaño: Super+R, flechas, Esc
+hl.bind(mod .. " + R", hl.dsp.submap("tamano"))
+hl.define_submap("tamano", function()
+  local step = { left = { -40, 0 }, right = { 40, 0 }, up = { 0, -40 }, down = { 0, 40 } }
+  for key, d in pairs(step) do
+    hl.bind(key, hl.dsp.window.resize({ x = d[1], y = d[2], relative = true }), { repeating = true })
+  end
+  hl.bind("Escape", hl.dsp.submap("reset"))
+  hl.bind("Return", hl.dsp.submap("reset"))
+end)
+
+-- Puntero sin ratón. Super+G: letras para saltar a un punto y pulsar.
+hl.bind(mod .. " + G", hl.dsp.exec_cmd("wl-kbptr -o modes=tile,bisect,click"))
+-- Super+M: mover el puntero con las flechas. Enter pulsa, Espacio es clic derecho.
+hl.bind(mod .. " + M", hl.dsp.submap("raton"))
+hl.define_submap("raton", function()
+  local move = { left = "-20 0", right = "20 0", up = "0 -20", down = "0 20" }
+  local fine = { left = "-4 0", right = "4 0", up = "0 -4", down = "0 4" }
+  for key in pairs(move) do
+    hl.bind(key, hl.dsp.exec_cmd("wlrctl pointer move " .. move[key]), { repeating = true })
+    hl.bind("SHIFT + " .. key, hl.dsp.exec_cmd("wlrctl pointer move " .. fine[key]), { repeating = true })
+  end
+  hl.bind("Return", hl.dsp.exec_cmd("wlrctl pointer click left"))
+  hl.bind("Space",  hl.dsp.exec_cmd("wlrctl pointer click right"))
+  hl.bind("Prior",  hl.dsp.exec_cmd("wlrctl pointer scroll -15 0"), { repeating = true })
+  hl.bind("Next",   hl.dsp.exec_cmd("wlrctl pointer scroll 15 0"), { repeating = true })
+  hl.bind("Escape", hl.dsp.submap("reset"))
+end)
+
+-- El ratón también vale, pero nunca hace falta
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 

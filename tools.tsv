@@ -1,0 +1,47 @@
+# nombre	tipo	comando	descripción y palabras para buscar
+qFlipper	ventana	qFlipper	flipper archivos pantalla actualizar
+consola Flipper	terminal	deck flipper	flipper consola serie cli
+ufbt	terminal	ufbt --help	flipper compilar app desarrollo
+esptool	terminal	esptool --help	esp32 cardputer flashear micro
+PlatformIO	terminal	pio --help	esp32 arduino compilar micro
+arduino-cli	terminal	arduino-cli help	arduino uno compilar micro
+picocom	terminal	picocom --help	uart serie puerto consola
+OpenOCD	terminal	openocd --help	swd jtag depurar micro
+flashrom	terminal	flashrom --help	spi memoria flash bios
+avrdude	terminal	avrdude	avr arduino usdx flashear
+PulseView	ventana	pulseview	analizador logico i2c spi uart señal
+Gqrx	ventana	gqrx	sdr radio cascada receptor
+GNU Radio	ventana	gnuradio-companion	sdr señal bloques iq
+inspectrum	ventana	inspectrum	analizar señal iq espectro 433
+URH	ventana	urh	433 subghz señal protocolo decodificar
+rtl_433	terminal	rtl_433 -h	433 868 sensores sdr decodificar
+multimon-ng	terminal	multimon-ng -h	aprs dtmf pocsag decodificar radio
+fldigi	ventana	fldigi	cw morse rtty psk digital hf radio
+WSJT-X	ventana	wsjtx	ft8 wspr digital hf radio
+Direwolf	terminal	direwolf -h	aprs packet igate radio
+CHIRP	ventana	chirp	quansheng canales programar radio
+Gpredict	ventana	gpredict	satelites paso orbita radio
+Wireshark	ventana	wireshark	red paquetes captura
+termshark	terminal	termshark -h	red paquetes captura terminal
+nmap	terminal	nmap	red puertos escanear
+Kismet	terminal	kismet	wifi bluetooth redes detectar
+aircrack-ng	terminal	aircrack-ng --help	wifi handshake monitor
+hcxdumptool	terminal	hcxdumptool --help	wifi pmkid captura
+hashcat	terminal	hashcat --help	hash claves
+bettercap	terminal	sudo bettercap	red wifi ble mitm
+mitmproxy	terminal	mitmproxy	http https proxy trafico
+binwalk	terminal	binwalk --help	firmware extraer reversing
+radare2	terminal	r2 -h	reversing desensamblar firmware
+Ghidra	ventana	ghidra	reversing descompilar firmware pesado
+Jupyter	terminal	jupyter lab	estudio python notebook informatica
+Zathura	ventana	zathura	estudio pdf apuntes leer
+Xournal++	ventana	xournalpp	estudio pdf anotar escribir lapiz
+qalc	terminal	qalc	estudio calculadora unidades ecuaciones
+Tectonic	terminal	tectonic --help	estudio latex pdf
+Typst	terminal	typst --help	estudio documentos pdf
+Neovim	terminal	nvim	editor texto codigo
+archivos	terminal	yazi	ficheros carpetas
+sonido	terminal	wiremix	audio volumen mezclador
+bluetooth	terminal	bluetui	cascos emparejar
+redes	terminal	nmtui	wifi conectar vpn
+sistema	terminal	btop	cpu ram procesos

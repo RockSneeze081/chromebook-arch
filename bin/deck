@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Utilidades del Chromebook: deck theme | deck audio | deck flipper
+# Utilidades del Chromebook: tools, keys, theme, audio, flipper
 set -euo pipefail
 
 state=${XDG_STATE_HOME:-$HOME/.local/state}/deck
@@ -32,9 +32,27 @@ flipper() {
   exec picocom -b 230400 "$port"
 }
 
+# Buscador de herramientas: escribe "433", "uart", "pdf"...
+tools() {
+  local line kind cmd
+  line=$(grep -v '^#' "$HOME/.local/share/deck/tools.tsv" |
+    fzf --delimiter='\t' --with-nth=1,4 --tabstop=22 --layout=reverse \
+      --prompt='herramienta> ' --query="${1:-}") || exit 0
+  IFS=$'\t' read -r _ kind cmd _ <<<"$line"
+  if [[ $kind == ventana ]]; then
+    setsid -f bash -c "$cmd" >/dev/null 2>&1
+  else
+    # Se ejecuta aquí y deja la terminal abierta para seguir.
+    bash -c "$cmd" || true
+    exec bash
+  fi
+}
+
 case ${1:-} in
+  tools)   tools "${2:-}" ;;
+  keys)    less -R "$HOME/.local/share/deck/keys.txt" ;;
   theme)   theme "${2:-next}" ;;
   audio)   cd /opt/deck/audio && sudo ./setup-audio ;;
   flipper) flipper ;;
-  *) printf 'deck theme [pastel|neon|retro|next]  cambia paleta y fondo\ndeck audio                           repite el arreglo de sonido\ndeck flipper                         abre la consola del Flipper\n' ;;
+  *) printf 'deck tools [texto]                   busca y abre una herramienta\ndeck keys                            chuleta de atajos\ndeck theme [pastel|neon|retro|next]  cambia paleta y fondo\ndeck audio                           repite el arreglo de sonido\ndeck flipper                         abre la consola del Flipper\n' ;;
 esac
