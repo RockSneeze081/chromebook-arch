@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # Pone tu personaje en todos sus sitios. Las imágenes no están en el repositorio:
-# salen de un .zip con pegatina.png, avatar.png, cara.png y acceso.png.
+# salen de un .zip con pegatina.png, ficha.png, avatar.png, cara.png y acceso.png.
 personaje() {
   local zip=${1:-} dir=$HOME/.local/share/deck/personaje f tmp
   if [[ -z $zip ]]; then
@@ -12,11 +12,11 @@ personaje() {
   [[ -f $zip ]] || { echo "No encuentro personaje.zip. Descárgalo y repite: deck personaje [archivo.zip]" >&2; exit 1; }
   tmp=$(mktemp -d)
   unzip -qo "$zip" -d "$tmp"
-  for f in pegatina avatar cara acceso; do
+  for f in pegatina ficha avatar cara acceso; do
     [[ -f $tmp/$f.png ]] || { echo "Al zip le falta $f.png" >&2; rm -rf "$tmp"; exit 1; }
   done
   mkdir -p "$dir"
-  cp "$tmp"/{pegatina,avatar,cara,acceso}.png "$dir/"
+  cp "$tmp"/{pegatina,ficha,avatar,cara,acceso}.png "$dir/"
   rm -rf "$tmp"
   sed "s|@DIR@|$dir|g" "$HOME/.local/share/deck/personaje.toml" >"$HOME/.config/noctalia/personaje.toml"
   sed "s|@DIR@|$dir|g" "$HOME/.local/share/deck/personaje.jsonc" >"$HOME/.config/fastfetch/config.jsonc"

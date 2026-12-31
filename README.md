@@ -28,7 +28,7 @@ Todo se maneja con el teclado. `Super` es la tecla Buscar.
 
 ## Tu personaje
 
-El repositorio no incluye imágenes de personajes. Prepara un `personaje.zip` con `pegatina.png`, `avatar.png`, `cara.png` y `acceso.png`, déjalo en Descargas y ejecuta `deck personaje`.
+El repositorio no incluye imágenes de personajes. Prepara un `personaje.zip` con `pegatina.png`, `ficha.png`, `avatar.png`, `cara.png` y `acceso.png`, déjalo en Descargas y ejecuta `deck personaje`.
 
 Capturas de la última prueba en la rama [`capturas`](../../tree/capturas).
 
