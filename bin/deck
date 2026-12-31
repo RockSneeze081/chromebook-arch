@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Utilidades del Chromebook: deck theme | deck audio | deck flipper
+set -euo pipefail
+
+state=${XDG_STATE_HOME:-$HOME/.local/state}/deck
+walls=$HOME/.local/share/deck/wallpapers
+
+theme() {
+  local want=${1:-next} now
+  mkdir -p "$state"
+  now=$(cat "$state/theme" 2>/dev/null || echo pastel)
+  if [[ $want == next ]]; then
+    case $now in pastel) want=neon ;; neon) want=retro ;; *) want=pastel ;; esac
+  fi
+  case $want in
+    pastel) noctalia msg color-scheme-set builtin Catppuccin ;;
+    neon)   noctalia msg color-scheme-set custom DeckNeon ;;
+    retro)  noctalia msg color-scheme-set builtin Gruvbox ;;
+    *) echo "Temas: pastel, neon, retro, next" >&2; exit 1 ;;
+  esac
+  noctalia msg wallpaper-set "$walls/$want.png"
+  echo "$want" >"$state/theme"
+}
+
+# Abre la consola serie del Flipper.
+flipper() {
+  local port
+  port=$(find /dev/serial/by-id -name '*Flipper*' 2>/dev/null | head -n1 || true)
+  [[ -n $port ]] || { echo "No veo ningún Flipper por USB." >&2; exit 1; }
+  echo "Flipper en $(readlink -f "$port")"
+  exec tio "$port"
+}
+
+case ${1:-} in
+  theme)   theme "${2:-next}" ;;
+  audio)   cd /opt/deck/audio && sudo ./setup-audio ;;
+  flipper) flipper ;;
+  *) printf 'deck theme [pastel|neon|retro|next]  cambia paleta y fondo\ndeck audio                           repite el arreglo de sonido\ndeck flipper                         abre la consola del Flipper\n' ;;
+esac

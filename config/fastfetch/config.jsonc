@@ -1,0 +1,14 @@
+{
+  "logo": {
+    "type": "file",
+    "source": "@HOME@/.local/share/deck/ulf.txt",
+    "color": { "1": "cyan", "2": "blue", "3": "magenta" },
+    "padding": { "top": 1, "left": 2, "right": 4 }
+  },
+  "display": { "separator": "  " },
+  "modules": [
+    "title", "os", "kernel", "wm", "uptime", "packages", "memory",
+    { "type": "disk", "folders": "/" },
+    "battery", "localip", "break", "colors"
+  ]
+}

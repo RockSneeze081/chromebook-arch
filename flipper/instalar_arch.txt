@@ -1,0 +1,6 @@
+REM Instala Arch en el Chromebook. Lanzar en la terminal del USB de Arch.
+REM Distribucion de teclado del BadUSB: en-US
+DELAY 1500
+DEFAULT_STRING_DELAY 8
+STRING bash -c 'loadkeys es;until curl -fsSLo i https://raw.githubusercontent.com/RockSneeze081/chromebook-arch/main/install.sh;do echo;read -rp "WiFi: " s;read -rsp "Clave: " p;echo;iwctl --passphrase "$p" station wlan0 connect "$s";sleep 10;done;bash i'
+ENTER

@@ -1,0 +1,97 @@
+[shell]
+font_family          = "JetBrainsMono Nerd Font"
+setup_wizard_enabled = false
+telemetry_enabled    = false
+polkit_agent         = true
+lang                 = "es"
+
+[shell.panel]
+transparency_mode = "soft"
+
+[theme]
+mode    = "dark"
+source  = "builtin"
+builtin = "Catppuccin"
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["hyprland", "kitty", "gtk3", "gtk4", "btop", "cava"]
+
+[wallpaper]
+directory           = "@HOME@/.local/share/deck/wallpapers"
+transition          = ["fade"]
+transition_duration = 600
+
+[wallpaper.default]
+path = "@HOME@/.local/share/deck/wallpapers/pastel.png"
+
+[bar.main]
+position           = "top"
+thickness          = 32
+background_opacity = 0.82
+radius             = 14
+margin_ends        = 10
+margin_edge        = 8
+
+[weather]
+enabled = true
+unit    = "metric"
+
+[location]
+auto_locate = false
+address     = "Barcelona, Spain"
+
+[desktop_widgets]
+enabled        = true
+schema_version = 2
+widget_order   = ["clock", "weather", "cpu", "ram", "media"]
+
+[desktop_widgets.widget.clock]
+type       = "clock"
+cx         = 1150.0
+cy         = 170.0
+box_width  = 340.0
+box_height = 130.0
+[desktop_widgets.widget.clock.settings]
+format     = "{:%H:%M}"
+color      = "primary"
+background = false
+
+[desktop_widgets.widget.weather]
+type = "weather"
+cx   = 1150.0
+cy   = 285.0
+[desktop_widgets.widget.weather.settings]
+background_opacity = 0.7
+
+[desktop_widgets.widget.cpu]
+type       = "sysmon"
+cx         = 1060.0
+cy         = 660.0
+box_width  = 170.0
+box_height = 90.0
+[desktop_widgets.widget.cpu.settings]
+stat  = "cpu_usage"
+stat2 = "cpu_temp"
+background_opacity = 0.7
+
+[desktop_widgets.widget.ram]
+type       = "sysmon"
+cx         = 1245.0
+cy         = 660.0
+box_width  = 170.0
+box_height = 90.0
+[desktop_widgets.widget.ram.settings]
+stat  = "ram_pct"
+color = "tertiary"
+background_opacity = 0.7
+
+[desktop_widgets.widget.media]
+type       = "media_player"
+cx         = 1152.0
+cy         = 555.0
+box_width  = 355.0
+box_height = 100.0
+[desktop_widgets.widget.media.settings]
+hide_when_no_media = true
+background_opacity = 0.7
