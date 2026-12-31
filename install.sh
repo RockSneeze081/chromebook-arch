@@ -29,7 +29,7 @@ CORE=(base pacman archlinux-keyring linux linux-firmware intel-ucode sof-firmwar
   hyprland noctalia noctalia-greeter greetd kitty
   pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber alsa-utils alsa-ucm-conf
   mesa vulkan-intel xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
-  xdg-user-dirs keyd bluez bluez-utils polkit upower brightnessctl playerctl
+  xdg-user-dirs keyd bluez bluez-utils polkit upower brightnessctl playerctl accountsservice
   noto-fonts ttf-jetbrains-mono-nerd)
 
 # Si uno de estos ya no existe con ese nombre, se salta y se apunta.

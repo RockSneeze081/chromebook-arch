@@ -3,7 +3,7 @@
   "dark": {
     "primary": "#e05a8a",
     "on_primary": "#ffffff",
-    "secondary": "#5f8f9c",
+    "secondary": "#d9759a",
     "on_secondary": "#ffffff",
     "tertiary": "#e8866f",
     "on_tertiary": "#ffffff",
@@ -48,7 +48,7 @@
   "light": {
     "primary": "#e05a8a",
     "on_primary": "#ffffff",
-    "secondary": "#5f8f9c",
+    "secondary": "#d9759a",
     "on_secondary": "#ffffff",
     "tertiary": "#e8866f",
     "on_tertiary": "#ffffff",

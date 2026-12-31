@@ -23,3 +23,5 @@ box_width  = 197.0
 box_height = 315.0
 [desktop_widgets.widget.pegatina.settings]
 image_path = "@DIR@/pegatina.png"
+background = false
+shadow     = false

@@ -126,6 +126,9 @@ hl.bind("XF86AudioMute",         hl.dsp.exec_cmd(ipc .. "volume-mute"), { locked
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(ipc .. "brightness-up"), held)
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"), held)
 
+-- Sin esto, las ventanas flotantes a veces se abren ocupándolo todo.
+hl.window_rule({ name = "sin-maximizar", match = { class = ".*" }, suppress_event = "maximize" })
+
 hl.window_rule({
   name = "noctalia-settings",
   match = { class = "dev.noctalia.Noctalia" },

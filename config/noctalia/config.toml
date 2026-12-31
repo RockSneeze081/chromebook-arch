@@ -52,6 +52,10 @@ centered = true
 color_1  = "primary"
 color_2  = "primary"
 
+[widget.media]
+type               = "media"
+hide_when_no_media = true
+
 [lockscreen]
 blur_intensity      = 0.0
 tint_intensity      = 0.0

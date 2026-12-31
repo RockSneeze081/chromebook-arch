@@ -22,6 +22,11 @@ personaje() {
   sed "s|@DIR@|$dir|g" "$HOME/.local/share/deck/personaje.jsonc" >"$HOME/.config/fastfetch/config.jsonc"
   echo "Para la pantalla de acceso hace falta tu contraseña."
   sudo install -m644 "$dir/acceso.png" /var/lib/noctalia-greeter/fondo.png
+  # La foto de la pantalla de acceso la da AccountsService.
+  sudo install -Dm644 "$dir/avatar.png" "/var/lib/AccountsService/icons/$USER"
+  printf '[User]\nIcon=/var/lib/AccountsService/icons/%s\n' "$USER" |
+    sudo install -Dm600 /dev/stdin "/var/lib/AccountsService/users/$USER"
+  sudo systemctl try-restart accounts-daemon 2>/dev/null || true
   echo "Hecho."
 }
 
@@ -46,7 +51,8 @@ tools() {
   local line kind cmd
   line=$(grep -v '^#' "$HOME/.local/share/deck/tools.tsv" |
     fzf --delimiter='\t' --with-nth=1,4 --tabstop=22 --layout=reverse \
-      --prompt='herramienta> ' --query="${1:-}") || exit 0
+      --prompt='herramienta> ' \
+      --color='prompt:#f4a7c0,pointer:#f4a7c0,hl:#f2788f,hl+:#f2788f,info:#8f9bad,bg+:#3d495b,fg+:#ffffff' --query="${1:-}") || exit 0
   IFS=$'\t' read -r _ kind cmd _ <<<"$line"
   if [[ $kind == ventana ]]; then
     setsid -f bash -c "$cmd" >/dev/null 2>&1

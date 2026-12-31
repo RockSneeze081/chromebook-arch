@@ -25,7 +25,7 @@ if [[ $mode == acceso ]]; then
   sleep 30; shot acceso-dentro
 else
   shot 1-al-entrar
-  type_keys c d spc slash t m p ret l s spc slash n o ret; sleep 2; shot 2-caritas
+  type_keys l s ret; sleep 1; type_keys n o e x i s t e ret; sleep 2; shot 2-caritas
   type_keys m u s i c a ret; sleep 8
   hmp "sendkey meta_l-q"; sleep 3; shot 3-escritorio-con-musica
   hmp "sendkey meta_l-spc"; sleep 4; shot 4-lanzador

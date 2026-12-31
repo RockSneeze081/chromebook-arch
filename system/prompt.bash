@@ -1,3 +1,7 @@
+# Carpetas en rosa al listar
+export LS_COLORS="${LS_COLORS:-}:di=1;35"
+alias ls="ls --color=auto"
+
 # Prompt con una carita distinta cada vez; triste si el último comando ha fallado.
 command -v starship >/dev/null || return 0
 _caras_bien=('(•ᴗ•)' '(◕ᴗ◕)' '(>ᴗ<)' '(≧▽≦)' '(˶ᵔ ᵕ ᵔ˶)' '(ᵔᴗᵔ)')
