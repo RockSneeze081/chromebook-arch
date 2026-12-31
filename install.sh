@@ -199,12 +199,25 @@ partition() {
 
 run() { arch-chroot "$MNT" "$@"; }
 
+write_fstab() {
+  local esp_id opts=rw,noatime,compress=zstd:1
+  ROOT_ID=$(blkid -s UUID -o value "$ROOT")
+  esp_id=$(blkid -s UUID -o value "$ESP")
+  [[ -n $ROOT_ID && -n $esp_id ]] || die "No puedo leer los identificadores de $DISK."
+  cat >"$MNT/etc/fstab" <<CONF
+UUID=$ROOT_ID  /                      btrfs  $opts,subvol=/@      0 0
+UUID=$ROOT_ID  /home                  btrfs  $opts,subvol=/@home  0 0
+UUID=$ROOT_ID  /var/cache/pacman/pkg  btrfs  $opts,subvol=/@pkg   0 0
+UUID=$esp_id   /boot                  vfat   rw,relatime,umask=0077      0 2
+CONF
+}
+
 install_base() {
   say "Instalando el sistema (es lo que más tarda)"
   mkdir -p "$MNT/etc"
   echo "KEYMAP=$KEYMAP" >"$MNT/etc/vconsole.conf"
   pacstrap -K "$MNT" "${CORE[@]}"
-  genfstab -U "$MNT" >>"$MNT/etc/fstab"
+  write_fstab
 
   say "Instalando aplicaciones y herramientas"
   if ! run pacman -S --noconfirm --needed "${EXTRA_OK[@]}"; then
@@ -266,15 +279,12 @@ default arch.conf
 timeout 1
 editor no
 CONF
-  local uuid
-  uuid=$(blkid -s UUID -o value "$ROOT")
-  [[ -n $uuid ]] || die "No puedo leer el UUID de $ROOT."
   cat >"$MNT/boot/loader/entries/arch.conf" <<CONF
 title   Arch Linux
 linux   /vmlinuz-linux
 initrd  /intel-ucode.img
 initrd  /initramfs-linux.img
-options root=UUID=$uuid rootflags=subvol=@ rw quiet
+options root=UUID=$ROOT_ID rootflags=subvol=@ rw quiet
 CONF
   [[ -f $MNT/boot/intel-ucode.img ]] || sed -i '/intel-ucode/d' "$MNT/boot/loader/entries/arch.conf"
   [[ -f $MNT/boot/vmlinuz-linux && -f $MNT/boot/initramfs-linux.img ]] || die "Falta el kernel en /boot."
