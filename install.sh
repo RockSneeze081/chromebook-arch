@@ -42,7 +42,7 @@ EXTRA=(
   qflipper esptool platformio-core arduino-cli python-pipx picocom openocd
   avrdude flashrom gdb sigrok-cli pulseview
   # Radio y señales
-  rtl-sdr hackrf soapyrtlsdr gnuradio gnuradio-osmosdr gqrx inspectrum urh
+  rtl-sdr hackrf soapyrtlsdr gnuradio gnuradio-companion gnuradio-osmosdr gqrx inspectrum urh
   rtl_433 multimon-ng sox
   # Redes y reversing
   wireshark-qt termshark nmap tcpdump kismet aircrack-ng hcxtools hcxdumptool
