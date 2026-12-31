@@ -1,0 +1,8 @@
+name: sonda
+on: {push: {branches: [sonda]}}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          docker run --rm archlinux:latest bash -c 'pacman -Sy >/dev/null; for p in wifite reaver pixiewps bully cowpatty macchanger john hydra hostapd dnsmasq horst wavemon arp-scan ettercap masscan linssid iw sqlmap metasploit nikto gobuster impacket pocl; do s=$(pacman -Si $p 2>/dev/null | sed -n "s/^Installed Size *: //p"); [ -n "$s" ] && echo "SI $p $s" || { c=$(curl -s "https://aur.archlinux.org/rpc/v5/info?arg[]=$p" | grep -o "\"resultcount\":[0-9]*"); echo "NO $p aur=$c"; }; done'
