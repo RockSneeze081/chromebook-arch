@@ -11,10 +11,9 @@
  SISTEMA                                       Alt Tab              selector de ventanas
  Super S         centro de control
  Super ,         ajustes                       ESCRITORIOS
- Super T         tema siguiente                Super 1..5           ir a un escritorio
- Super W         fondos                        Super Mayús 1..5     llevar la ventana
- Super C         portapapeles                  Super Tab            volver al anterior
- Super P         captura de pantalla
+ Super W         fondos                        Super 1..5           ir a un escritorio
+ Super C         portapapeles                  Super Mayús 1..5     llevar la ventana
+ Super P         captura de pantalla           Super Tab            volver al anterior
  Super L         bloquear                      PUNTERO SIN RATÓN
  Super Esc       apagar o reiniciar            Super G   letras para saltar y pulsar
                                                Super M   flechas mueven, Mayús fino,

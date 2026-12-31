@@ -9,10 +9,10 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("noctalia")
   -- La primera vez el tema aún no existe: se recarga cuando ya está creado.
   hl.exec_cmd("sh -c 'sleep 5; hyprctl reload'")
-  hl.exec_cmd(terminal .. " sh -c 'sleep 1; fastfetch; exec bash'")
 end)
 
 hl.env("XCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "catppuccin-latte-pink-cursors")
 
 -- Colores del tema activo. El archivo lo crea Noctalia al arrancar.
 local ok, theme = pcall(function() return require("noctalia") end)
@@ -63,8 +63,6 @@ hl.bind(mod .. " + L",      hl.dsp.exec_cmd(ipc .. "session lock"))
 hl.bind(mod .. " + P",      hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 hl.bind("ALT + Tab",        hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
 
--- Tema siguiente: Catppuccin, Tokyo Night, Gruvbox
-hl.bind(mod .. " + T", hl.dsp.exec_cmd("deck theme next"))
 
 -- Ventanas
 hl.bind(mod .. " + Q", hl.dsp.window.close())
@@ -143,9 +141,6 @@ hl.window_rule({
   match = { class = "^(firefox|org.mozilla.firefox)$" },
   workspace = "2",
 })
-
--- El escritorio 1 deja libre la columna de los widgets.
-hl.workspace_rule({ workspace = "1", gaps_out = { top = 10, right = 400, bottom = 10, left = 10 } })
 
 hl.layer_rule({
   name = "noctalia-no-anim",

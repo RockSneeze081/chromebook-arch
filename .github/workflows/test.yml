@@ -1,7 +1,7 @@
 name: prueba
 on:
   push:
-    branches: [main]
+    branches: [main, rosa]
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,14 +23,14 @@ jobs:
         run: |
           sudo mkdir -p /mnt/work
           df -h /mnt
-          sudo docker run --rm --privileged -v "$PWD:/repo" -v /mnt/work:/work -v /dev:/dev archlinux:latest bash -c '
+          sudo docker run --rm --privileged --ipc=host -v "$PWD:/repo" -v /mnt/work:/work -v /dev:/dev archlinux:latest bash -c '
             cat /etc/pacman.conf | grep -n NoExtract; sed -i /NoExtract/d /etc/pacman.conf
-            pacman -Syu --noconfirm --needed arch-install-scripts btrfs-progs dosfstools gptfdisk parted git >/dev/null &&
+            pacman -Syu --noconfirm --needed arch-install-scripts btrfs-progs dosfstools cryptsetup gptfdisk parted git >/dev/null &&
             bash /repo/tests/full_install.sh /work/disk.img'
       - name: Arrancarlo hasta la pantalla de acceso
         run: |
           sudo chmod 666 /mnt/work/disk.img /dev/kvm
-          sudo apt-get install -y -qq socat imagemagick
+          sudo apt-get install -y -qq socat imagemagick cryptsetup-bin
           bash tests/boot.sh acceso
       - name: Entrar al escritorio y usar el teclado
         run: |
@@ -39,6 +39,6 @@ jobs:
       - name: Guardar las capturas en la rama "capturas"
         if: always()
         run: |
-          cd shots && rm -f *.zip && git init -q -b capturas && git add -A
+          cd shots && rm -f *.zip && git init -q -b capturas-$GITHUB_REF_NAME && git add -A
           git -c user.name=github-actions -c user.email=actions@users.noreply.github.com commit -qm "Capturas de ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" capturas
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" "capturas-$GITHUB_REF_NAME"

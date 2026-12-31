@@ -1,7 +1,7 @@
 name: paquetes de AUR
 on:
   push:
-    branches: [main]
+    branches: [main, rosa]
     paths: ["packages/**", ".github/workflows/packages.yml"]
   workflow_dispatch:
 permissions:

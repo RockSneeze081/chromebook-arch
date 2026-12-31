@@ -3,7 +3,8 @@
 set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 source ./install.sh
-VM=1 SRC=$PWD USERNAME=prueba HOST=deck PASSWORD='pruebañ' EXTRA_OK=()
+VM=1 SRC=$PWD USERNAME=prueba HOST=deck USER_PASSWORD='pruebañ' DISK_PASSWORD='prueba-disco' EXTRA_OK=()
+export DM_DISABLE_UDEV=1
 trap 'on_error $LINENO' ERR
 IMG=${1:-/work/disk.img}
 truncate -s 28G "$IMG"
@@ -20,8 +21,8 @@ install_aur
 configure_system
 chromebook_fixes
 install_desktop
-# Consola serie, para poder ver el arranque desde fuera.
-sed -i 's/ quiet$/ console=ttyS0 systemd.log_target=console/' "$MNT/boot/loader/entries/arch.conf"
+# Registro por el puerto serie, dejando la contraseña del disco en pantalla.
+sed -i 's/ quiet$/ console=ttyS0 console=tty0 systemd.log_target=console/' "$MNT/boot/loader/entries/arch.conf"
 echo "=== Hyprland"
 run runuser -l prueba -c 'XDG_RUNTIME_DIR=/tmp Hyprland --verify-config -c ~/.config/hypr/hyprland.lua'
 echo "=== Noctalia"

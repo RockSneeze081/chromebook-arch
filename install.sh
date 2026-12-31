@@ -24,7 +24,7 @@ SRC=""
 WARNINGS=()
 
 # Sin estos paquetes no hay sistema: si falta uno, se para antes de borrar.
-CORE=(base pacman archlinux-keyring linux linux-firmware intel-ucode sof-firmware btrfs-progs dosfstools
+CORE=(base pacman archlinux-keyring linux linux-firmware intel-ucode sof-firmware btrfs-progs dosfstools cryptsetup
   networkmanager sudo git base-devel zram-generator python nano man-db
   hyprland noctalia noctalia-greeter greetd kitty
   pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber alsa-utils alsa-ucm-conf
@@ -36,6 +36,7 @@ CORE=(base pacman archlinux-keyring linux linux-firmware intel-ucode sof-firmwar
 EXTRA=(
   # Escritorio, todo manejable con el teclado
   firefox firefox-i18n-es-es yazi neovim fastfetch btop cava mpv imv starship fzf fd ripgrep
+  papirus-icon-theme spotify-launcher
   bash-completion unzip wget openssh wiremix bluetui
   noto-fonts-emoji power-profiles-daemon iio-sensor-proxy
   # Flipper, micros y buses
@@ -69,10 +70,11 @@ ask() { # ask VARIABLE "texto" "por defecto"
   printf -v "$1" '%s' "${reply:-$3}"
 }
 
+# Deja la contraseña en PASSWORD.
 ask_password() {
   local a b
   while :; do
-    read -rsp "    Contraseña para $1: " a </dev/tty; echo
+    read -rsp "    Contraseña $1: " a </dev/tty; echo
     read -rsp "    Repítela: " b </dev/tty; echo
     [[ -n $a && $a == "$b" ]] && break
     echo "    Vacía o distinta. Otra vez."
@@ -177,10 +179,13 @@ partition() {
   umount -R "$MNT" 2>/dev/null || true
   wipefs -af "$DISK"
   sgdisk --zap-all "$DISK"
-  sgdisk -n 1:0:+1G -t 1:ef00 -c 1:ESP -n 2:0:0 -t 2:8304 -c 2:arch "$DISK"
+  sgdisk -n 1:0:+1G -t 1:ef00 -c 1:ESP -n 2:0:0 -t 2:8309 -c 2:cifrado "$DISK"
   partprobe "$DISK" || true
   udevadm settle
-  ESP=$DISK${P}1 ROOT=$DISK${P}2
+  ESP=$DISK${P}1 LUKS=$DISK${P}2 ROOT=/dev/mapper/root
+  [[ -e $ROOT ]] && cryptsetup close root
+  printf '%s' "$DISK_PASSWORD" | cryptsetup luksFormat --batch-mode --type luks2 --key-file - "$LUKS"
+  printf '%s' "$DISK_PASSWORD" | cryptsetup open --key-file - "$LUKS" root
   mkfs.fat -F 32 -n ESP "$ESP"
   mkfs.btrfs -f -L arch "$ROOT"
 
@@ -203,7 +208,8 @@ write_fstab() {
   local esp_id opts=rw,noatime,compress=zstd:1
   ROOT_ID=$(blkid -s UUID -o value "$ROOT")
   esp_id=$(blkid -s UUID -o value "$ESP")
-  [[ -n $ROOT_ID && -n $esp_id ]] || die "No puedo leer los identificadores de $DISK."
+  LUKS_ID=$(blkid -s UUID -o value "$LUKS")
+  [[ -n $ROOT_ID && -n $LUKS_ID && -n $esp_id ]] || die "No puedo leer los identificadores de $DISK."
   cat >"$MNT/etc/fstab" <<CONF
 UUID=$ROOT_ID  /                      btrfs  $opts,subvol=/@      0 0
 UUID=$ROOT_ID  /home                  btrfs  $opts,subvol=/@home  0 0
@@ -268,12 +274,17 @@ CONF
   for group in wireshark kismet; do
     if run getent group "$group" >/dev/null; then run usermod -aG "$group" "$USERNAME"; fi
   done
-  printf '%s:%s\n' "$USERNAME" "$PASSWORD" | run chpasswd
+  printf '%s:%s\n' "$USERNAME" "$USER_PASSWORD" | run chpasswd
   run passwd -l root
   echo '%wheel ALL=(ALL:ALL) ALL' >"$MNT/etc/sudoers.d/10-wheel"
   chmod 440 "$MNT/etc/sudoers.d/10-wheel"
 
   say "Instalando el arranque"
+  # sd-vconsole carga el teclado español antes de pedir la contraseña del disco.
+  mkdir -p "$MNT/etc/mkinitcpio.conf.d"
+  echo 'HOOKS=(base systemd autodetect microcode modconf kms keyboard sd-vconsole block sd-encrypt filesystems fsck)' \
+    >"$MNT/etc/mkinitcpio.conf.d/cifrado.conf"
+  run mkinitcpio -P
   run bootctl --variables=yes install || run bootctl install
   cat >"$MNT/boot/loader/loader.conf" <<'CONF'
 default arch.conf
@@ -285,7 +296,7 @@ title   Arch Linux
 linux   /vmlinuz-linux
 initrd  /intel-ucode.img
 initrd  /initramfs-linux.img
-options root=UUID=$ROOT_ID rootflags=subvol=@ rw quiet
+options rd.luks.name=$LUKS_ID=root rd.luks.options=discard root=/dev/mapper/root rootflags=subvol=@ rw quiet
 CONF
   [[ -f $MNT/boot/intel-ucode.img ]] || sed -i '/intel-ucode/d' "$MNT/boot/loader/entries/arch.conf"
   [[ -f $MNT/boot/vmlinuz-linux && -f $MNT/boot/initramfs-linux.img ]] || die "Falta el kernel en /boot."
@@ -339,6 +350,21 @@ chromebook_fixes() {
   fi
 }
 
+# Fondo del cerezo, tal cual lo publica sddm-astronaut-theme.
+install_look() {
+  local dir=$1/fondos url
+  url=https://raw.githubusercontent.com/Keyitdev/sddm-astronaut-theme/abb3163c724935af888ba5ea9ac0c4f22afd8048/Backgrounds/pixel_sakura_static.png
+  mkdir -p "$dir"
+  curl -fsSL -o "$dir/cerezo.png" "$url" || warn "no he podido descargar el fondo"
+  run papirus-folders -C pink --theme Papirus-Light || warn "las carpetas no se han puesto rosas"
+  run ls /usr/share/icons/catppuccin-latte-pink-cursors >/dev/null || warn "falta el cursor rosa"
+  mkdir -p "$MNT/etc/dconf/profile" "$MNT/etc/dconf/db/local.d"
+  printf 'user-db:user\nsystem-db:local\n' >"$MNT/etc/dconf/profile/user"
+  printf "[org/gnome/desktop/interface]\nicon-theme='Papirus-Light'\ncursor-theme='catppuccin-latte-pink-cursors'\n" \
+    >"$MNT/etc/dconf/db/local.d/00-fresita"
+  run dconf update || warn "dconf no se ha actualizado"
+}
+
 install_desktop() {
   say "Poniendo tu escritorio"
   local home=$MNT/home/$USERNAME share
@@ -346,6 +372,7 @@ install_desktop() {
   mkdir -p "$home/.config" "$share" "$home/captures"
   cp -R "$SRC/config/." "$home/.config/"
   cp "$SRC/tools.tsv" "$SRC/keys.txt" "$share/"
+  install_look "$share"
   install -Dm644 "$SRC/system/firefox-policies.json" "$MNT/etc/firefox/policies/policies.json"
   # shellcheck disable=SC2016
   echo 'command -v starship >/dev/null && eval "$(starship init bash)"' >>"$home/.bashrc"
@@ -380,7 +407,7 @@ unmount_all() {
   sync
   local _
   for _ in 1 2 3 4 5; do
-    umount -R "$MNT" 2>/dev/null && return
+    umount -R "$MNT" 2>/dev/null && { cryptsetup close root; return; }
     sleep 2
   done
   warn "algo sigue usando el disco; lo suelto igualmente"
@@ -424,7 +451,11 @@ main() {
     [[ $HOST =~ ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$ ]] && break
     echo "    Solo letras, números y guiones"
   done
-  ask_password "$USERNAME"
+  ask_password "para $USERNAME"
+  USER_PASSWORD=$PASSWORD
+  echo "    El disco va cifrado. Su contraseña se pide al encender; mejor larga y distinta."
+  ask_password "del disco"
+  DISK_PASSWORD=$PASSWORD
 
   say "ÚLTIMO AVISO"
   lsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL "$DISK" || true

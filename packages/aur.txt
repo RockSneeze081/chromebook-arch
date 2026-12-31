@@ -5,3 +5,5 @@ direwolf
 chirp-next
 gpredict
 wlrctl
+papirus-folders
+catppuccin-cursors-latte
