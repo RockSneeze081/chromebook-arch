@@ -1,63 +1,101 @@
 #!/usr/bin/env bash
-# Utilidades del Chromebook: tools, keys, personaje, audio, flipper
+# Chromebook utilities: tools, keys, wifi, character, audio, flipper
 set -euo pipefail
 
-# Pone tu personaje en todos sus sitios. Las imágenes no están en el repositorio:
-# salen de un .zip con pegatina.png, ficha.png, avatar.png, cara.png y acceso.png.
+# Places your character everywhere. The images are not in the repo: they come from
+# a .zip with pegatina.png, ficha.png, avatar.png, cara.png and acceso.png.
 personaje() {
   local zip=${1:-} dir=$HOME/.local/share/deck/personaje f tmp
   if [[ -z $zip ]]; then
     zip=$(find "$HOME" -maxdepth 2 -name 'personaje*.zip' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -n1 | cut -d' ' -f2-)
   fi
-  [[ -f $zip ]] || { echo "No encuentro personaje.zip. Descárgalo y repite: deck personaje [archivo.zip]" >&2; exit 1; }
+  [[ -f $zip ]] || { echo "Cannot find personaje.zip. Download it, then run: deck character [file.zip]" >&2; exit 1; }
   tmp=$(mktemp -d)
   unzip -qo "$zip" -d "$tmp"
   for f in pegatina ficha avatar cara acceso; do
-    [[ -f $tmp/$f.png ]] || { echo "Al zip le falta $f.png" >&2; rm -rf "$tmp"; exit 1; }
+    [[ -f $tmp/$f.png ]] || { echo "The zip is missing $f.png" >&2; rm -rf "$tmp"; exit 1; }
   done
   mkdir -p "$dir"
   cp "$tmp"/{pegatina,ficha,avatar,cara,acceso}.png "$dir/"
   rm -rf "$tmp"
   sed "s|@DIR@|$dir|g" "$HOME/.local/share/deck/personaje.toml" >"$HOME/.config/noctalia/personaje.toml"
   sed "s|@DIR@|$dir|g" "$HOME/.local/share/deck/personaje.jsonc" >"$HOME/.config/fastfetch/config.jsonc"
-  echo "Para la pantalla de acceso hace falta tu contraseña."
+  echo "The login screen needs your password."
   sudo install -m644 "$dir/acceso.png" /var/lib/noctalia-greeter/fondo.png
-  # La foto de la pantalla de acceso la da AccountsService.
+  # AccountsService provides the login-screen photo.
   sudo install -Dm644 "$dir/avatar.png" "/var/lib/AccountsService/icons/$USER"
   printf '[User]\nIcon=/var/lib/AccountsService/icons/%s\n' "$USER" |
     sudo install -Dm600 /dev/stdin "/var/lib/AccountsService/users/$USER"
   sudo systemctl try-restart accounts-daemon 2>/dev/null || true
-  echo "Hecho."
+  echo "Done."
 }
 
-# Lo que sale al entrar.
+# What shows on login.
 hola() {
   fastfetch || true
   exec bash
 }
 
-# Abre la consola serie del Flipper.
+# Short guide to start auditing WiFi. Text only, opens with "deck wifi".
+wifi() {
+  "${PAGER:-less}" -R <<'GUIDE'
+ WiFi AUDITING ON THIS LAPTOP
+
+ Only audit networks you own or have written permission to test.
+ That is what keeps this legal and what makes it worth learning.
+
+ 1. THE HARDWARE CATCH
+    The built-in Intel card does NOT do reliable monitor mode or packet
+    injection. You can scan and connect with it, but for real capture you
+    need a USB adapter with an in-kernel driver, such as:
+      - Alfa AWUS036ACM  (MediaTek MT7612U)  dual band, plug and play
+      - any Atheros AR9271 adapter           2.4 GHz only, rock solid
+    Plug it in, then check it is seen:   iw dev
+
+ 2. LOOK AROUND (passive, no attack)
+    wavemon            live signal of the network you are on
+    nmap -sn 10.0.0.0/24   who is on your own LAN
+    Kismet             passive survey of every nearby network
+
+ 3. CAPTURE A HANDSHAKE (your own network)
+    Put the USB adapter in monitor mode and capture, then crack offline:
+      sudo hcxdumptool -i wlan1 -w test.pcapng
+      hcxpcapngtool -o hash.hc22000 test.pcapng
+      hashcat -m 22000 hash.hc22000 wordlist.txt
+    aircrack-ng is the classic alternative for the same job.
+
+ 4. GUIDED, ALL IN ONE
+    sudo wifite        walks the whole process for you; good to learn the
+                       steps, then redo them by hand to understand each one.
+
+ 5. LEARN THE WHY
+    Read the aircrack-ng newbie guide and the Kismet docs. The point is to
+    understand 802.11, not to collect tools. q to quit.
+GUIDE
+}
+
+# Open the Flipper serial console.
 flipper() {
   local port
   port=$(find /dev/serial/by-id -name '*Flipper*' 2>/dev/null | head -n1 || true)
-  [[ -n $port ]] || { echo "No veo ningún Flipper por USB." >&2; exit 1; }
-  echo "Flipper en $(readlink -f "$port")"
-  echo "Para salir: Ctrl+A y luego Ctrl+X"
+  [[ -n $port ]] || { echo "No Flipper found on USB." >&2; exit 1; }
+  echo "Flipper at $(readlink -f "$port")"
+  echo "To quit: Ctrl+A then Ctrl+X"
   exec picocom -b 230400 "$port"
 }
 
-# Buscador de herramientas: escribe "433", "uart", "pdf"...
+# Tool finder: type "433", "uart", "wifi", "pdf"...
 tools() {
   local line kind cmd
   line=$(grep -v '^#' "$HOME/.local/share/deck/tools.tsv" |
     fzf --delimiter='\t' --with-nth=1,4 --tabstop=22 --layout=reverse \
-      --prompt='herramienta> ' \
+      --prompt='tool> ' \
       --color='prompt:#f4a7c0,pointer:#f4a7c0,hl:#f2788f,hl+:#f2788f,info:#8f9bad,bg+:#3d495b,fg+:#ffffff' --query="${1:-}") || exit 0
   IFS=$'\t' read -r _ kind cmd _ <<<"$line"
   if [[ $kind == ventana ]]; then
     setsid -f bash -c "$cmd" >/dev/null 2>&1
   else
-    # Se ejecuta aquí y deja la terminal abierta para seguir.
+    # Runs here and leaves the terminal open to carry on.
     bash -c "$cmd" || true
     exec bash
   fi
@@ -66,9 +104,10 @@ tools() {
 case ${1:-} in
   tools)   tools "${2:-}" ;;
   keys)    less -R "$HOME/.local/share/deck/keys.txt" ;;
-  personaje) personaje "${2:-}" ;;
+  character|personaje) personaje "${2:-}" ;;
   hola)    hola ;;
   audio)   cd /opt/deck/audio && sudo ./setup-audio ;;
+  wifi)    wifi ;;
   flipper) flipper ;;
-  *) printf 'deck tools [texto]                   busca y abre una herramienta\ndeck keys                            chuleta de atajos\ndeck personaje [archivo.zip]         pone las imágenes de tu personaje\ndeck audio                           repite el arreglo de sonido\ndeck flipper                         abre la consola del Flipper\n' ;;
+  *) printf 'deck tools [text]                    find and open a tool\ndeck keys                            shortcut cheat sheet\ndeck character [file.zip]            install your character images\ndeck wifi                            guide to start auditing WiFi\ndeck audio                           re-run the sound fix\ndeck flipper                         open the Flipper console\n' ;;
 esac

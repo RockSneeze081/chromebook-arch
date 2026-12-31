@@ -11,8 +11,8 @@
     "OverrideFirstRunPage": "",
     "OverridePostUpdatePage": "",
     "RequestedLocales": [
-      "es-ES",
-      "en-US"
+      "en-US",
+      "es-ES"
     ],
     "UserMessaging": {
       "SkipOnboarding": true,

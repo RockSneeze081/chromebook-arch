@@ -1,33 +1,34 @@
- ATAJOS                                        Super = tecla Buscar      (q para salir)
+ SHORTCUTS                                     Super = Search key        (q to quit)
 
- ABRIR                                         VENTANAS
- Super Enter     terminal                      Super flechas        cambiar de ventana
- Super Espacio   lanzador de apps              Super Mayús flechas  mover la ventana
- Super D         buscador de herramientas      Super R              tamaño: flechas, Esc
- Super B         navegador                     Super F              pantalla completa
- Super E         archivos                      Super V              flotar
- Super H         esta chuleta                  Super J              girar el reparto
-                                               Super Q              cerrar
- SISTEMA                                       Alt Tab              selector de ventanas
- Super S         centro de control
- Super ,         ajustes                       ESCRITORIOS
- Super W         fondos                        Super 1..5           ir a un escritorio
- Super C         portapapeles                  Super Mayús 1..5     llevar la ventana
- Super P         captura de pantalla           Super Tab            volver al anterior
- Super L         bloquear                      PUNTERO SIN RATÓN
- Super Esc       apagar o reiniciar            Super G   letras para saltar y pulsar
-                                               Super M   flechas mueven, Mayús fino,
-                                                         Enter clic, Espacio clic derecho,
-                                                         RePág/AvPág desplazan, Esc salir
+ OPEN                                          WINDOWS
+ Super Enter     terminal                      Super arrows         move focus
+ Super Space     app launcher                  Super Shift arrows   move window
+ Super D         tool finder                   Super R              resize: arrows, Esc
+ Super B         browser                       Super F              fullscreen
+ Super E         files                         Super V              float
+ Super H         this cheat sheet              Super J              toggle split
+                                               Super Q              close
+ SYSTEM                                        Alt Tab              window switcher
+ Super S         control center
+ Super ,         settings                      WORKSPACES
+ Super W         wallpapers                    Super 1..5           go to workspace
+ Super C         clipboard                     Super Shift 1..5     move window there
+ Super P         screenshot                    Super Tab            previous workspace
+ Super L         lock                          POINTER WITHOUT A MOUSE
+ Super Esc       power / restart               Super G   letters to jump and click
+                                               Super M   arrows move, Shift fine,
+                                                         Enter click, Space right click,
+                                                         PgUp/PgDn scroll, Esc quit
 
- NAVEGADOR (Vimium)                            ARCHIVOS (yazi)
- f     letras para abrir enlaces               flechas   moverse y entrar
- j k   bajar y subir                           Espacio   seleccionar
- o     abrir dirección o marcador              y x p     copiar, cortar, pegar
- T     buscar pestaña                          /         buscar      q  salir
- ?     ayuda
+ BROWSER (Vimium)                              FILES (yazi)
+ f     letters to open links                   arrows    move and enter
+ j k   scroll down and up                      Space     select
+ o     open address or bookmark                y x p     copy, cut, paste
+ T     find tab                                /         search      q  quit
+ ?     help
 
- PDF (zathura)       j k desplazar   J K página   / buscar   + - zoom   s ancho   q salir
- Dentro de paneles   flechas, Enter y Tab         Fila superior con Buscar   F1..F10
+ PDF (zathura)       j k scroll   J K page   / search   + - zoom   s fit width   q quit
+ Inside panels       arrows, Enter and Tab        Top row with Search    F1..F10
 
- La terminal del arranque flota: Super V la encaja, Super Q la cierra.
+ The startup terminal floats: Super V snaps it, Super Q closes it.
+ WiFi auditing: run "deck wifi" for a short how-to-start guide.

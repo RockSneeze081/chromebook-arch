@@ -7,16 +7,16 @@
   },
   "modules": [
     "title", "break",
-    { "type": "os", "key": "sistema" },
-    { "type": "kernel", "key": "kernel" },
-    { "type": "uptime", "key": "encendido" },
-    { "type": "packages", "key": "paquetes" },
-    { "type": "wm", "key": "escritorio" },
-    { "type": "cpu", "key": "procesador" },
-    { "type": "memory", "key": "memoria" },
-    { "type": "disk", "key": "disco", "folders": "/" },
-    { "type": "battery", "key": "batería" },
-    { "type": "localip", "key": "red" },
+    { "type": "os", "key": "OS" },
+    { "type": "kernel", "key": "Kernel" },
+    { "type": "uptime", "key": "Uptime" },
+    { "type": "packages", "key": "Packages" },
+    { "type": "wm", "key": "WM" },
+    { "type": "cpu", "key": "CPU" },
+    { "type": "memory", "key": "Memory" },
+    { "type": "disk", "key": "Disk", "folders": "/" },
+    { "type": "battery", "key": "Battery" },
+    { "type": "localip", "key": "Network" },
     "break", "colors"
   ]
 }

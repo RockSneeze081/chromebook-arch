@@ -3,7 +3,7 @@ font_family          = "JetBrainsMono Nerd Font"
 setup_wizard_enabled = false
 telemetry_enabled    = false
 polkit_agent         = true
-lang                 = "es"
+lang                 = "en"
 
 [shell.panel]
 transparency_mode = "solid"
@@ -109,7 +109,7 @@ cy         = 172.0
 box_width  = 340.0
 box_height = 26.0
 [desktop_widgets.widget.date.settings]
-format      = "{:%A, %d de %B}"
+format      = "{:%A, %B %d}"
 color       = "on_surface_variant"
 background  = false
 shadow      = false

@@ -1,40 +1,44 @@
 # chromebook-arch
 
-Arch Linux con Hyprland y Noctalia para el **Lenovo 300e Chromebook 2nd Gen (Intel)** con firmware UEFI de MrChromebox. Se instala desde el USB de Arch con un comando, o con un Flipper Zero que lo teclea.
+Arch Linux with Hyprland and Noctalia for the **Lenovo 300e Chromebook 2nd Gen (Intel)** with MrChromebox UEFI firmware. Installed from the Arch USB with one command, or typed in by a Flipper Zero.
 
-**Borra por completo la memoria interna.** Solo continúa si el modelo es Phaser, si hay un único disco interno y si escribes `BORRAR`.
+**It wipes the internal storage completely.** It only continues if the model is Phaser, if there is a single internal disk, and if you type `ERASE`.
 
-## Con el Flipper
+## With the Flipper
 
-1. Copia `flipper/instalar_arch.txt` a `SD/badusb/`.
-2. Arranca el Chromebook con el USB oficial de Arch (`Esc` al encender).
-3. Cuando salga `root@archiso`, conecta el Flipper y lanza el archivo con la distribución **en-US**.
-4. Escribe la WiFi, el usuario, su contraseña y la del disco cuando los pida, y confirma.
+1. Copy `flipper/instalar_arch.txt` to `SD/badusb/`.
+2. Boot the Chromebook from the official Arch USB (`Esc` at power-on).
+3. When `root@archiso` appears, plug in the Flipper and run the file with the **en-US** layout.
+4. Enter the Wi-Fi, username, your password and the disk password when asked, and confirm.
 
-## Sin el Flipper
+## Without the Flipper
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/RockSneeze081/chromebook-arch/main/install.sh
 bash install.sh
 ```
 
-## Uso
+## Use
 
-Todo se maneja con el teclado. `Super` es la tecla Buscar.
+Everything is keyboard-driven. `Super` is the Search key.
 
-- **Super + H**: chuleta con todos los atajos.
-- **Super + D**: buscador de herramientas. Escribe `433`, `uart`, `pdf`...
-- **Super + G**: puntero con letras, para lo que solo admite ratón.
+- **Super + H**: cheat sheet with every shortcut.
+- **Super + D**: tool finder. Type `433`, `uart`, `wifi`, `pdf`...
+- **Super + G**: letter-labelled pointer, for the few things that need a mouse.
 
-## Tu personaje
+## WiFi auditing
 
-El repositorio no incluye imágenes de personajes. Prepara un `personaje.zip` con `pegatina.png`, `ficha.png`, `avatar.png`, `cara.png` y `acceso.png`, déjalo en Descargas y ejecuta `deck personaje`.
+The built-in Intel card does not do reliable monitor mode or packet injection, so for real capture you need a USB adapter with an in-kernel driver (MediaTek MT7612U, e.g. Alfa AWUS036ACM, or an Atheros AR9271). Run `deck wifi` for a short guide. Only audit networks you own or have permission to test.
 
-Capturas de la última prueba en la rama [`capturas`](../../tree/capturas).
+## Your character
 
-## Seguridad
+The repo ships no character images. Prepare a `personaje.zip` with `pegatina.png`, `ficha.png`, `avatar.png`, `cara.png` and `acceso.png`, drop it in Downloads and run `deck character`.
 
-- No hay contraseñas en el repositorio ni en el Flipper.
-- El disco va cifrado (LUKS2). Pide su contraseña al encender; sin ella los datos no se recuperan.
-- Las herramientas de AUR las compila GitHub Actions en este repositorio.
-- Los scripts de audio y teclado son de [WeirdTreeThing](https://github.com/WeirdTreeThing), fijados a una revisión concreta.
+Screenshots from the latest run are on the [`capturas`](../../tree/capturas) branch.
+
+## Security
+
+- No passwords in the repo or on the Flipper.
+- The disk is encrypted (LUKS2). It asks for its password at boot; without it the data is unrecoverable.
+- AUR tools are built by GitHub Actions in this repository.
+- The audio and keyboard scripts are from [WeirdTreeThing](https://github.com/WeirdTreeThing), pinned to a specific revision.
