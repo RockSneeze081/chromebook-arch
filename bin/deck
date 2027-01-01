@@ -9,7 +9,7 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}/deck"
 # the choice is remembered for the next login too.
 
 _startup_kill() {
-  hyprctl dispatch closewindow "class:^(deck-float|deck-left|deck-top|deck-bot)$" >/dev/null 2>&1 || true
+  hyprctl dispatch closewindow "class:^(deck-float|deck-left|deck-top|deck-bot|deck-ws1|deck-ws3)$" >/dev/null 2>&1 || true
 }
 
 # Just a floating terminal on the right, over the clock and the sticker.
@@ -18,23 +18,25 @@ _startup_terminal() {
 }
 
 # A cockpit on workspace 1: big terminal on the left, system + shell stacked right.
+# Windows are spawned with setsid (reliable) and tiled with preselect between them.
+_hc() { hyprctl dispatch "$@" >/dev/null 2>&1 || true; }
 _startup_cockpit() {
-  hyprctl dispatch workspace 1 >/dev/null
-  hyprctl dispatch exec "[workspace 1] kitty --class deck-left deck hola" >/dev/null
-  sleep 1.6
-  hyprctl dispatch layoutmsg preselect r >/dev/null
-  hyprctl dispatch exec "kitty --class deck-top btop" >/dev/null
-  sleep 1.6
-  hyprctl dispatch layoutmsg preselect d >/dev/null
-  hyprctl dispatch exec "kitty --class deck-bot bash" >/dev/null
+  _hc workspace 1
+  setsid -f kitty --class deck-left deck hola >/dev/null 2>&1
+  sleep 2
+  _hc layoutmsg preselect r
+  setsid -f kitty --class deck-top btop >/dev/null 2>&1
+  sleep 2
+  _hc layoutmsg preselect d
+  setsid -f kitty --class deck-bot bash >/dev/null 2>&1
 }
 
-# One workspace per task: 1 terminal, 2 browser, 3 tools.
+# One workspace per task: 1 terminal, 2 browser, 3 tools. Workspaces set by rules.
 _startup_workspaces() {
-  hyprctl dispatch exec "[workspace 1 silent] kitty --class deck-left deck hola" >/dev/null
-  hyprctl dispatch exec "[workspace 2 silent] firefox" >/dev/null
-  hyprctl dispatch exec "[workspace 3 silent] kitty --class deck-bot deck tools" >/dev/null
-  hyprctl dispatch workspace 1 >/dev/null
+  setsid -f kitty --class deck-ws1 deck hola >/dev/null 2>&1
+  setsid -f firefox >/dev/null 2>&1
+  setsid -f kitty --class deck-ws3 deck tools >/dev/null 2>&1
+  sleep 1; _hc workspace 1
 }
 
 # Read the saved mode and open it. Runs once at login from Hyprland.

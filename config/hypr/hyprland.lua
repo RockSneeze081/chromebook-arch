@@ -148,6 +148,9 @@ hl.window_rule({
   float = true, size = "860 470", move = "monitor_w-872 214",
 })
 
+hl.window_rule({ name = "ws1", match = { class = "deck-ws1" }, workspace = "1" })
+hl.window_rule({ name = "ws3", match = { class = "deck-ws3" }, workspace = "3" })
+
 hl.window_rule({
   name = "navegador-en-2",
   match = { class = "^(firefox|org.mozilla.firefox)$" },
