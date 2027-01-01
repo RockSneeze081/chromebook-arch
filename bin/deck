@@ -107,9 +107,14 @@ _startup_auto() {
   # The Chromebook's built-in panel is eDP-1; anything else is an external monitor.
   local ext
   ext=$(hyprctl monitors -j 2>/dev/null | sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' | grep -vi '^edp' | head -1)
-  # With an external monitor: clean graphical desktop (wallpaper + widgets), open
-  # nothing. On the laptop alone: the terminal with Shiroko.
-  [[ -n $ext ]] || _startup_terminal
+  # External monitor: terminal (Shiroko) + the Kratos status panel, side by side.
+  # Laptop alone: just the terminal with Shiroko.
+  if [[ -n $ext ]]; then
+    _hc focusmonitor "$ext"
+    _startup_cockpit
+  else
+    _startup_terminal
+  fi
 }
 
 # One workspace per task: 1 terminal, 2 browser, 3 tools. Workspaces set by rules.

@@ -21,7 +21,7 @@ if ok and type(theme) == "table" and theme.apply_theme then theme.apply_theme() 
 
 hl.config({
   general = {
-    gaps_in = 6, gaps_out = 36, border_size = 2,
+    gaps_in = 4, gaps_out = 12, border_size = 2,
     resize_on_border = true, layout = "dwindle",
   },
   decoration = {
