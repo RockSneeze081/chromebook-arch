@@ -107,12 +107,9 @@ _startup_auto() {
   # The Chromebook's built-in panel is eDP-1; anything else is an external monitor.
   local ext
   ext=$(hyprctl monitors -j 2>/dev/null | sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' | grep -vi '^edp' | head -1)
-  if [[ -n $ext ]]; then
-    _hc focusmonitor "$ext"
-    _startup_big
-  else
-    _startup_terminal
-  fi
+  # With an external monitor: clean graphical desktop (wallpaper + widgets), open
+  # nothing. On the laptop alone: the terminal with Shiroko.
+  [[ -n $ext ]] || _startup_terminal
 }
 
 # One workspace per task: 1 terminal, 2 browser, 3 tools. Workspaces set by rules.
@@ -127,6 +124,7 @@ _startup_workspaces() {
 startup_apply() {
   case $(cat "$STATE/startup" 2>/dev/null || echo auto) in
     auto)       _startup_auto ;;
+    big)        _startup_big ;;
     cockpit)    _startup_cockpit ;;
     workspaces) _startup_workspaces ;;
     *)          _startup_terminal ;;
@@ -138,7 +136,7 @@ startup() {
   local want=${1:-show}
   mkdir -p "$STATE"
   case $want in
-    auto|cockpit|workspaces|terminal)
+    auto|big|cockpit|workspaces|terminal)
       echo "$want" >"$STATE/startup"
       local self
       self=$(hyprctl activewindow -j 2>/dev/null | sed -n 's/.*"address": "\(0x[0-9a-f]*\)".*/\1/p' | head -1)
@@ -148,7 +146,7 @@ startup() {
       echo "Startup mode: $want" ;;
     *)
       echo "Startup mode: $(cat "$STATE/startup" 2>/dev/null || echo auto)"
-      echo "Change it with: deck startup [auto|cockpit|workspaces|terminal]" ;;
+      echo "Change it with: deck startup [auto|big|cockpit|workspaces|terminal]" ;;
   esac
 }
 
@@ -261,5 +259,5 @@ case ${1:-} in
   audio)   cd /opt/deck/audio && sudo ./setup-audio ;;
   wifi)    wifi ;;
   flipper) flipper ;;
-  *) printf 'deck tools [text]                    find and open a tool\ndeck keys                            shortcut cheat sheet\ndeck character [file.zip]            install your character images\ndeck startup [auto|cockpit|workspaces|terminal]  what opens after login\ndeck status                          system + Kratos status panel\ndeck wifi                            guide to start auditing WiFi\ndeck audio                           re-run the sound fix\ndeck flipper                         open the Flipper console\n' ;;
+  *) printf 'deck tools [text]                    find and open a tool\ndeck keys                            shortcut cheat sheet\ndeck character [file.zip]            install your character images\ndeck startup [auto|big|cockpit|workspaces|terminal]  what opens after login\ndeck status                          system + Kratos status panel\ndeck wifi                            guide to start auditing WiFi\ndeck audio                           re-run the sound fix\ndeck flipper                         open the Flipper console\n' ;;
 esac
