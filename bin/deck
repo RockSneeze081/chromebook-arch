@@ -22,11 +22,25 @@ _startup_terminal() {
 _hc() { hyprctl dispatch "$@" >/dev/null 2>&1 || true; }
 # Two full-height panes: terminal on the left, live system monitor on the right.
 # Two panes tile side by side on their own, so no preselect is needed.
-_startup_cockpit() {
-  _hc workspace 1
+_spawn_cockpit() {
   setsid -f kitty --class deck-left deck hola >/dev/null 2>&1
   sleep 2
   setsid -f kitty --class deck-top btop >/dev/null 2>&1
+}
+_startup_cockpit() { _hc workspace 1; _spawn_cockpit; }
+
+# Default: just the terminal on the laptop screen; the cockpit when an external
+# monitor is plugged in, opened on that big screen.
+_startup_auto() {
+  local n ext
+  n=$(hyprctl monitors -j 2>/dev/null | grep -o '"name"' | wc -l)
+  if (( n >= 2 )); then
+    ext=$(hyprctl monitors -j 2>/dev/null | sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' | grep -vi '^edp' | head -1)
+    [[ -n $ext ]] && _hc focusmonitor "$ext"
+    _spawn_cockpit
+  else
+    _startup_terminal
+  fi
 }
 
 # One workspace per task: 1 terminal, 2 browser, 3 tools. Workspaces set by rules.
@@ -39,7 +53,8 @@ _startup_workspaces() {
 
 # Read the saved mode and open it. Runs once at login from Hyprland.
 startup_apply() {
-  case $(cat "$STATE/startup" 2>/dev/null || echo terminal) in
+  case $(cat "$STATE/startup" 2>/dev/null || echo auto) in
+    auto)       _startup_auto ;;
     cockpit)    _startup_cockpit ;;
     workspaces) _startup_workspaces ;;
     *)          _startup_terminal ;;
@@ -51,7 +66,7 @@ startup() {
   local want=${1:-show}
   mkdir -p "$STATE"
   case $want in
-    cockpit|workspaces|terminal)
+    auto|cockpit|workspaces|terminal)
       echo "$want" >"$STATE/startup"
       local self
       self=$(hyprctl activewindow -j 2>/dev/null | sed -n 's/.*"address": "\(0x[0-9a-f]*\)".*/\1/p' | head -1)
@@ -60,8 +75,8 @@ startup() {
       [[ -n $self ]] && { sleep 2; _hc closewindow "address:$self"; }
       echo "Startup mode: $want" ;;
     *)
-      echo "Startup mode: $(cat "$STATE/startup" 2>/dev/null || echo terminal)"
-      echo "Change it with: deck startup [cockpit|workspaces|terminal]" ;;
+      echo "Startup mode: $(cat "$STATE/startup" 2>/dev/null || echo auto)"
+      echo "Change it with: deck startup [auto|cockpit|workspaces|terminal]" ;;
   esac
 }
 
@@ -173,5 +188,5 @@ case ${1:-} in
   audio)   cd /opt/deck/audio && sudo ./setup-audio ;;
   wifi)    wifi ;;
   flipper) flipper ;;
-  *) printf 'deck tools [text]                    find and open a tool\ndeck keys                            shortcut cheat sheet\ndeck character [file.zip]            install your character images\ndeck startup [cockpit|workspaces|terminal]  what opens after login\ndeck wifi                            guide to start auditing WiFi\ndeck audio                           re-run the sound fix\ndeck flipper                         open the Flipper console\n' ;;
+  *) printf 'deck tools [text]                    find and open a tool\ndeck keys                            shortcut cheat sheet\ndeck character [file.zip]            install your character images\ndeck startup [auto|cockpit|workspaces|terminal]  what opens after login\ndeck wifi                            guide to start auditing WiFi\ndeck audio                           re-run the sound fix\ndeck flipper                         open the Flipper console\n' ;;
 esac
