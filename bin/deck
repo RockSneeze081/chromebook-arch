@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # Places your character everywhere. The images are not in the repo: they come from
-# a .zip with pegatina.png, ficha.png, avatar.png, cara.png and acceso.png.
+# a .zip with pegatina.png, avatar.png, cara.png and acceso.png.
 personaje() {
   local zip=${1:-} dir=$HOME/.local/share/deck/personaje f tmp
   if [[ -z $zip ]]; then
@@ -12,14 +12,13 @@ personaje() {
   [[ -f $zip ]] || { echo "Cannot find personaje.zip. Download it, then run: deck character [file.zip]" >&2; exit 1; }
   tmp=$(mktemp -d)
   unzip -qo "$zip" -d "$tmp"
-  for f in pegatina ficha avatar cara acceso; do
+  for f in pegatina avatar cara acceso; do
     [[ -f $tmp/$f.png ]] || { echo "The zip is missing $f.png" >&2; rm -rf "$tmp"; exit 1; }
   done
   mkdir -p "$dir"
-  cp "$tmp"/{pegatina,ficha,avatar,cara,acceso}.png "$dir/"
+  cp "$tmp"/{pegatina,avatar,cara,acceso}.png "$dir/"
   rm -rf "$tmp"
   sed "s|@DIR@|$dir|g" "$HOME/.local/share/deck/personaje.toml" >"$HOME/.config/noctalia/personaje.toml"
-  sed "s|@DIR@|$dir|g" "$HOME/.local/share/deck/personaje.jsonc" >"$HOME/.config/fastfetch/config.jsonc"
   echo "The login screen needs your password."
   sudo install -m644 "$dir/acceso.png" /var/lib/noctalia-greeter/fondo.png
   # AccountsService provides the login-screen photo.

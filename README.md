@@ -32,7 +32,7 @@ The built-in Intel card does not do reliable monitor mode or packet injection, s
 
 ## Your character
 
-The repo ships no character images. Prepare a `personaje.zip` with `pegatina.png`, `ficha.png`, `avatar.png`, `cara.png` and `acceso.png`, drop it in Downloads and run `deck character`.
+The repo ships no character images. Prepare a `personaje.zip` with `pegatina.png`, `avatar.png`, `cara.png` and `acceso.png`, drop it in Downloads and run `deck character`.
 
 Screenshots from the latest run are on the [`capturas`](../../tree/capturas) branch.
 

@@ -374,7 +374,7 @@ install_desktop() {
   mkdir -p "$home/.config" "$share" "$home/captures"
   cp -R "$SRC/config/." "$home/.config/"
   cp "$SRC/tools.tsv" "$SRC/keys.txt" "$SRC/system/prompt.bash" \
-    "$SRC/system/personaje.toml" "$SRC/system/personaje.jsonc" "$share/"
+    "$SRC/system/personaje.toml" "$share/"
   install_look "$share"
   install -Dm644 "$SRC/system/firefox-policies.json" "$MNT/etc/firefox/policies/policies.json"
   # shellcheck disable=SC2016
