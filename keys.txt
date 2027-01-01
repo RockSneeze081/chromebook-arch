@@ -1,21 +1,22 @@
  SHORTCUTS                                     Super = Search key        (q to quit)
 
  OPEN                                          WINDOWS
- Super Enter     terminal                      Super arrows         move focus
- Super Space     app launcher                  Super Shift arrows   move window
- Super D         tool finder                   Super R              resize: arrows, Esc
- Super B         browser                       Super F              fullscreen
- Super E         files                         Super V              float
- Super H         this cheat sheet              Super J              toggle split
-                                               Super Q              close
- SYSTEM                                        Alt Tab              window switcher
- Super S         control center
- Super ,         settings                      WORKSPACES
- Super W         wallpapers                    Super 1..5           go to workspace
- Super C         clipboard                     Super Shift 1..5     move window there
- Super P         screenshot                    Super Tab            previous workspace
- Super L         lock                          POINTER WITHOUT A MOUSE
- Super Esc       power / restart               Super G   letters to jump and click
+ Super T         show / hide terminal          Super arrows         move focus
+ Super Enter     new terminal                  Super Shift arrows   move window
+ Super Space     app launcher                  Super R              resize: arrows, Esc
+ Super D         tool finder                   Super F              fullscreen
+ Super B         browser                       Super V              float
+ Super E         files                         Super J              toggle split
+ Super H         this cheat sheet              Super Q              close
+ Super K         Kratos status                 Alt Tab              window switcher
+
+ SYSTEM                                        WORKSPACES
+ Super S         control center                Super 1..5           go to workspace
+ Super ,         settings                      Super Shift 1..5     move window there
+ Super W         wallpapers                    Super Tab            previous workspace
+ Super C         clipboard
+ Super P         screenshot                    POINTER WITHOUT A MOUSE
+ Super L         lock                          Super G   letters to jump and click
                                                Super M   arrows move, Shift fine,
                                                          Enter click, Space right click,
                                                          PgUp/PgDn scroll, Esc quit
@@ -30,5 +31,5 @@
  PDF (zathura)       j k scroll   J K page   / search   + - zoom   s fit width   q quit
  Inside panels       arrows, Enter and Tab        Top row with Search    F1..F10
 
- The startup terminal floats: Super V snaps it, Super Q closes it.
+ The terminal hides on a scratchpad: Super T shows / hides it. New windows open to its right.
  WiFi auditing: run "deck wifi" for a short how-to-start guide.

@@ -9,3 +9,4 @@ papirus-folders
 catppuccin-cursors-latte
 claude-code
 claude-desktop
+wl-kbptr
