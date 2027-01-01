@@ -21,7 +21,7 @@ if ok and type(theme) == "table" and theme.apply_theme then theme.apply_theme() 
 
 hl.config({
   general = {
-    gaps_in = 4, gaps_out = 10, border_size = 2,
+    gaps_in = 6, gaps_out = 36, border_size = 2,
     resize_on_border = true, layout = "dwindle",
   },
   decoration = {
@@ -143,10 +143,10 @@ hl.window_rule({
 })
 
 -- The startup terminal (terminal mode) floats and shows the clock and the sticker.
--- Option B: the big startup window floats centered so the wallpaper shows.
+-- Option B: Claude Desktop floats centered so the wallpaper shows around it.
 hl.window_rule({
-  name = "deck-big",
-  match = { class = "deck-big" },
+  name = "claude-big",
+  match = { class = "(?i)^claude" },
   float = true, size = "82% 84%", center = true,
 })
 
