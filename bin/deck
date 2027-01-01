@@ -85,23 +85,20 @@ _startup_big() {
   if [[ -z $app ]]; then
     command -v claude-desktop >/dev/null 2>&1 && app=claude-desktop || app=firefox
   fi
-  if [[ $app == claude-desktop ]]; then
-    # Electron honours --class, so the deck-big window rule floats it reliably.
-    setsid -f claude-desktop --class deck-big >/dev/null 2>&1
-    return
-  fi
-  # Other apps (e.g. Firefox) can't set a class, so float the active window by hand.
   setsid -f "$app" >/dev/null 2>&1
-  local n=0
+  # Wait for the window, then float it centered so the wallpaper shows around it.
+  local n=0 cur=""
   for _ in $(seq 30); do
     sleep 1
-    n=$(hyprctl activewindow -j 2>/dev/null | grep -c '"class"')
+    cur=$(hyprctl activewindow -j 2>/dev/null)
+    n=$(grep -c '"class"' <<<"$cur")
     (( n > 0 )) && break
   done
   (( n > 0 )) || return
-  _hc togglefloating
-  _hc resizeactive exact 82% 84%
-  _hc centerwindow
+  # Give Electron a moment to swap its splash for the real window, then float once more.
+  _hc togglefloating; _hc resizeactive exact 82% 84%; _hc centerwindow
+  # Electron can swap its splash for the real window; re-apply size without re-toggling.
+  sleep 3; _hc resizeactive exact 82% 84%; _hc centerwindow
 }
 
 # Default: just the terminal on the laptop screen; the cockpit when an external
