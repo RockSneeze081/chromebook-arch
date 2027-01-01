@@ -181,7 +181,7 @@ partition() {
   umount -R "$MNT" 2>/dev/null || true
   wipefs -af "$DISK"
   sgdisk --zap-all "$DISK"
-  sgdisk -n 1:0:+1G -t 1:ef00 -c 1:ESP -n 2:0:0 -t 2:8309 -c 2:cifrado "$DISK"
+  sgdisk -n 1:0:+1G -t 1:ef00 -c 1:ESP -n 2:0:0 -t 2:8309 -c 2:crypt "$DISK"
   partprobe "$DISK" || true
   udevadm settle
   ESP=$DISK${P}1 LUKS=$DISK${P}2 ROOT=/dev/mapper/root
