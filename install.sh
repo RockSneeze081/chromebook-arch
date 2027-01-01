@@ -24,7 +24,7 @@ SRC=""
 WARNINGS=()
 
 # Without these there is no system: if one is missing, stop before erasing.
-CORE=(base pacman archlinux-keyring linux linux-firmware intel-ucode sof-firmware btrfs-progs dosfstools cryptsetup
+CORE=(base pacman archlinux-keyring linux linux-firmware intel-ucode sof-firmware btrfs-progs dosfstools cryptsetup plymouth
   networkmanager sudo git base-devel zram-generator python nano man-db
   hyprland noctalia noctalia-greeter greetd kitty
   pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber alsa-utils alsa-ucm-conf
@@ -284,8 +284,12 @@ CONF
   say "Installing the bootloader"
   # sd-vconsole loads the Spanish keymap before asking for the disk password.
   mkdir -p "$MNT/etc/mkinitcpio.conf.d"
-  echo 'HOOKS=(base systemd autodetect microcode modconf kms keyboard sd-vconsole block sd-encrypt filesystems fsck)' \
+  echo 'HOOKS=(base systemd autodetect microcode modconf kms keyboard sd-vconsole plymouth block sd-encrypt filesystems fsck)' \
     >"$MNT/etc/mkinitcpio.conf.d/cifrado.conf"
+  install -d "$MNT/usr/share/plymouth/themes/deck"
+  install -m644 "$SRC/system/plymouth/deck.plymouth" "$SRC/system/plymouth/deck.script" \
+    "$SRC/system/plymouth/shiroko.png" "$MNT/usr/share/plymouth/themes/deck/"
+  run plymouth-set-default-theme deck
   run mkinitcpio -P
   run bootctl --variables=yes install || run bootctl install
   cat >"$MNT/boot/loader/loader.conf" <<'CONF'
@@ -298,7 +302,7 @@ title   Arch Linux
 linux   /vmlinuz-linux
 initrd  /intel-ucode.img
 initrd  /initramfs-linux.img
-options rd.luks.name=$LUKS_ID=root rd.luks.options=discard root=/dev/mapper/root rootflags=subvol=@ rw quiet
+options rd.luks.name=$LUKS_ID=root rd.luks.options=discard root=/dev/mapper/root rootflags=subvol=@ rw quiet splash
 CONF
   [[ -f $MNT/boot/intel-ucode.img ]] || sed -i '/intel-ucode/d' "$MNT/boot/loader/entries/arch.conf"
   [[ -f $MNT/boot/vmlinuz-linux && -f $MNT/boot/initramfs-linux.img ]] || die "Falta el kernel en /boot."

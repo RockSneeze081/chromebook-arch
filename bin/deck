@@ -12,44 +12,52 @@ _status_url() { # name url
   local code
   code=$(curl -s -o /dev/null -w '%{http_code}' -m 3 "$2" 2>/dev/null || true)
   if [[ $code == 2* || $code == 3* ]]; then
-    printf '  \033[36m%-8s\033[0m\033[32mup\033[0m\n' "$1"
+    printf '  \033[36m%-8s\033[0m\033[32mup\033[0m\033[K\n' "$1"
   else
-    printf '  \033[36m%-8s\033[0m\033[31mdown\033[0m\n' "$1"
+    printf '  \033[36m%-8s\033[0m\033[31mdown\033[0m\033[K\n' "$1"
   fi
 }
 
 status() {
-  local conf=$HOME/.config/deck/kratos.conf host
+  local conf=$HOME/.config/deck/kratos.conf host img=$HOME/.local/share/deck/personaje/status.png
   # shellcheck source=/dev/null
   [[ -f $conf ]] && . "$conf"
   host=${KRATOS_HOST:-kratos}
+  local row=2
+  clear
+  if [[ -f $img ]] && command -v kitten >/dev/null 2>&1; then
+    kitten icat --clear >/dev/null 2>&1
+    kitten icat --place 16x8@2x1 --align left "$img" >/dev/null 2>&1
+    row=11
+  fi
   while :; do
-    clear
-    printf '  \033[1;35m%s\033[0m\n\n' "$(date '+%H:%M   %a %d %b' 2>/dev/null)"
-    printf '  \033[36m%-8s\033[0m%s\n' uptime "$(uptime -p 2>/dev/null | sed 's/^up //')"
-    printf '  \033[36m%-8s\033[0m%s\n' load   "$(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null)"
-    printf '  \033[36m%-8s\033[0m%s\n' ram    "$(free -h 2>/dev/null | awk '/Mem:/{print $3" / "$2}')"
-    printf '  \033[36m%-8s\033[0m%s\n' disk   "$(df -h / 2>/dev/null | awk 'NR==2{print $3" / "$2"  ("$5")"}')"
-    echo
+    tput cup "$row" 0
+    printf '  \033[1;35m%s\033[0m\033[K\n\033[K\n' "$(date '+%H:%M   %a %d %b' 2>/dev/null)"
+    printf '  \033[36m%-8s\033[0m%s\033[K\n' uptime "$(uptime -p 2>/dev/null | sed 's/^up //')"
+    printf '  \033[36m%-8s\033[0m%s\033[K\n' load   "$(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null)"
+    printf '  \033[36m%-8s\033[0m%s\033[K\n' ram    "$(free -h 2>/dev/null | awk '/Mem:/{print $3" / "$2}')"
+    printf '  \033[36m%-8s\033[0m%s\033[K\n' disk   "$(df -h / 2>/dev/null | awk 'NR==2{print $3" / "$2"  ("$5")"}')"
+    printf '\033[K\n'
     if command -v tailscale >/dev/null 2>&1; then
       if tailscale status >/dev/null 2>&1; then
-        printf '  \033[36m%-8s\033[0m\033[32mup\033[0m\n' tailscale
+        printf '  \033[36m%-8s\033[0m\033[32mup\033[0m\033[K\n' tailscale
       else
-        printf '  \033[36m%-8s\033[0m\033[33mdown\033[0m\n' tailscale
+        printf '  \033[36m%-8s\033[0m\033[33mdown\033[0m\033[K\n' tailscale
       fi
     fi
     if [[ -n ${KRATOS_URL:-} ]]; then
       _status_url kratos "$KRATOS_URL"
     elif ping -c1 -W1 "$host" >/dev/null 2>&1; then
-      printf '  \033[36m%-8s\033[0m\033[32mup\033[0m  (%s)\n' kratos "$host"
+      printf '  \033[36m%-8s\033[0m\033[32mup\033[0m  (%s)\033[K\n' kratos "$host"
     else
-      printf '  \033[36m%-8s\033[0m\033[31mdown\033[0m (%s)\n' kratos "$host"
+      printf '  \033[36m%-8s\033[0m\033[31mdown\033[0m (%s)\033[K\n' kratos "$host"
     fi
     if [[ -n ${KRATOS_SERVICES:-} ]]; then
       while IFS='|' read -r name url; do
         name=${name## }; [[ -n $name && -n $url ]] && _status_url "$name" "$url"
       done <<<"$KRATOS_SERVICES"
     fi
+    printf '\033[J'
     sleep 5
   done
 }
@@ -165,6 +173,15 @@ personaje() {
   done
   mkdir -p "$dir"
   cp "$tmp"/{pegatina,avatar,cara,acceso}.png "$dir/"
+  # Optional extras: terminal greeting, status header, boot splash.
+  for f in term status; do
+    [[ -f $tmp/$f.png ]] && cp "$tmp/$f.png" "$dir/"
+  done
+  if [[ -f $tmp/boot.png ]]; then
+    echo "Updating the boot splash (needs your password, rebuilds the initramfs)."
+    sudo install -m644 "$tmp/boot.png" /usr/share/plymouth/themes/deck/shiroko.png
+    sudo mkinitcpio -P
+  fi
   rm -rf "$tmp"
   sed "s|@DIR@|$dir|g" "$HOME/.local/share/deck/personaje.toml" >"$HOME/.config/noctalia/personaje.toml"
   echo "The login screen needs your password."
@@ -177,9 +194,10 @@ personaje() {
   echo "Done."
 }
 
-# What shows on login.
+# What shows on login: Arch fastfetch, then a shell (no Shiroko greeting here).
 hola() {
   fastfetch || true
+  export DECK_GREETED=1
   exec bash
 }
 

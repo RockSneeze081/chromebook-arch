@@ -16,3 +16,11 @@ _carita() {
 # shellcheck disable=SC2034
 starship_precmd_user_func=_carita
 eval "$(starship init bash)"
+
+# Shiroko greeting in new terminals (not the startup one, which shows fastfetch).
+if [[ $- == *i* && -z ${DECK_GREETED:-} && -n ${KITTY_WINDOW_ID:-} ]] \
+   && [[ -f ~/.local/share/deck/personaje/term.png ]] && command -v kitten >/dev/null 2>&1; then
+  kitten icat --align left ~/.local/share/deck/personaje/term.png 2>/dev/null
+  _g=('(=^･ω･^=)' '(≧▽≦)' '(｡•ᴗ•｡)' '(・ω・)ノ')
+  printf '  \033[38;5;218m%s\033[0m\n\n' "${_g[RANDOM % ${#_g[@]}]}"
+fi

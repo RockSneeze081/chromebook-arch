@@ -38,11 +38,14 @@ v = (0, 255, 0)
 Image.new("RGB", (394, 630), v).save("pegatina.png")
 Image.new("RGB", (600, 600), v).save("avatar.png")
 Image.new("RGB", (128, 128), v).save("cara.png")
+Image.new("RGB", (343, 640), v).save("boot.png")
+Image.new("RGB", (260, 263), v).save("term.png")
+Image.new("RGB", (149, 190), v).save("status.png")
 f = Image.open(h + "/.local/share/deck/fondos/cerezo.png").convert("RGB").resize((1366, 768))
 f.paste(v, (0, 453, 197, 768))
 f.save("acceso.png")
 with zipfile.ZipFile("personaje.zip", "w") as z:
-    for n in ("pegatina", "avatar", "cara", "acceso"):
+    for n in ("pegatina", "avatar", "cara", "acceso", "boot", "term", "status"):
         z.write(n + ".png")
         os.remove(n + ".png")
 PY
