@@ -79,6 +79,23 @@ _spawn_cockpit() {
 }
 _startup_cockpit() { _hc workspace 1; _spawn_cockpit; }
 
+# Option B: one big graphical window floating over the wallpaper (desktop visible).
+_startup_big() {
+  local app=${DECK_BIG:-}
+  if [[ -z $app ]]; then
+    command -v claude-desktop >/dev/null 2>&1 && app=claude-desktop || app=firefox
+  fi
+  setsid -f "$app" >/dev/null 2>&1
+  # Wait for the window to appear, then float it centered so the wallpaper shows.
+  for _ in $(seq 15); do
+    sleep 1
+    [[ $(hyprctl activewindow -j 2>/dev/null | grep -c '"class"') -gt 0 ]] && break
+  done
+  _hc togglefloating
+  _hc resizeactive exact 82% 84%
+  _hc centerwindow
+}
+
 # Default: just the terminal on the laptop screen; the cockpit when an external
 # monitor is plugged in, opened on that big screen.
 _startup_auto() {
@@ -87,7 +104,7 @@ _startup_auto() {
   ext=$(hyprctl monitors -j 2>/dev/null | sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' | grep -vi '^edp' | head -1)
   if [[ -n $ext ]]; then
     _hc focusmonitor "$ext"
-    _spawn_cockpit
+    _startup_big
   else
     _startup_terminal
   fi

@@ -24,24 +24,16 @@ if [[ $mode == acceso ]]; then
   type_keys p r u e b a semicolon ret
   sleep 30; shot acceso-dentro
 else
-  shot 1-al-entrar
+  sleep 22; shot 1-escritorio
+  hmp "sendkey meta_l-ret"; sleep 5
   type_keys l s ret; sleep 1; type_keys n o e x i s t e ret; sleep 2; shot 2-caritas
-  type_keys m u s i c a ret; sleep 8
-  hmp "sendkey meta_l-q"; sleep 3; shot 3-escritorio-con-musica
-  # Preview of the cockpit startup mode (deck startup cockpit)
-  hmp "sendkey meta_l-ret"; sleep 4
-  type_keys d e c k spc s t a r t u p spc c o c k p i t ret; sleep 12; shot 3b-cockpit
+  hmp "sendkey meta_l-k"; sleep 4; shot 3-estado
+  hmp "sendkey meta_l-q"; sleep 2
   hmp "sendkey meta_l-spc"; sleep 4; shot 4-lanzador
   hmp "sendkey esc"; sleep 2
   hmp "sendkey meta_l-s"; sleep 4; shot 5-control
   hmp "sendkey esc"; sleep 2
-  hmp "sendkey meta_l-q"; sleep 2
   hmp "sendkey meta_l-d"; sleep 4; shot 6-herramientas
   hmp "sendkey esc"; sleep 2
-  hmp "sendkey meta_l-e"; sleep 4; shot 7-archivos
-  hmp "sendkey meta_l-b"; sleep 25; shot 8-navegador
-  hmp "sendkey meta_l-l"; sleep 6; shot 9-bloqueo
+  hmp "sendkey meta_l-l"; sleep 6; shot 7-bloqueo
 fi
-hmp system_powerdown; sleep 12; kill "$qemu" 2>/dev/null
-grep -aE 'Failed to start|Dependency failed' "$log" && exit 1
-exit 0

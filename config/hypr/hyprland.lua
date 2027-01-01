@@ -62,6 +62,7 @@ hl.bind(mod .. " + C",      hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
 hl.bind(mod .. " + W",      hl.dsp.exec_cmd(ipc .. "panel-toggle wallpaper"))
 hl.bind(mod .. " + Escape", hl.dsp.exec_cmd(ipc .. "panel-toggle session"))
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd(ipc .. "session lock"))
+hl.bind(mod .. " + K",      hl.dsp.exec_cmd("kitty --class deck-status deck status"))
 hl.bind(mod .. " + P",      hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 hl.bind("ALT + Tab",        hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
 
@@ -142,6 +143,12 @@ hl.window_rule({
 })
 
 -- The startup terminal (terminal mode) floats and shows the clock and the sticker.
+hl.window_rule({
+  name = "deck-status",
+  match = { class = "deck-status" },
+  float = true, size = "560 400", center = true,
+})
+
 hl.window_rule({
   name = "deck-float",
   match = { class = "deck-float" },

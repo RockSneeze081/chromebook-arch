@@ -40,9 +40,20 @@ capsule_opacity    = 1.0
 capsule_border     = "outline_variant"
 start  = ["launcher", "workspaces", "active_window"]
 center = ["notifications"]
-end    = ["visualizador", "media", "tray", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+end    = ["visualizador", "media", "cpu", "ram", "tray", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
 
-# Barras de la música: solo salen cuando suena algo.
+# Graphical CPU and RAM meters in the top bar.
+[widget.cpu]
+type          = "sysmon"
+stat          = "cpu_usage"
+visualization = "graph"
+
+[widget.ram]
+type          = "sysmon"
+stat          = "memory_used_pct"
+visualization = "graph"
+
+# Music bars: only appear while something is playing.
 [widget.visualizador]
 type     = "audio_visualizer"
 width    = 72
