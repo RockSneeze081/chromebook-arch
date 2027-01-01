@@ -39,8 +39,13 @@ capsule_fill       = "surface"
 capsule_opacity    = 1.0
 capsule_border     = "outline_variant"
 start  = ["launcher", "workspaces", "active_window"]
-center = ["notifications"]
-end    = ["visualizador", "media", "cpu", "ram", "tray", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+center = ["clock", "notifications"]
+end    = ["visualizador", "media", "cpu", "ram", "temp", "kratos", "tray", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+
+# Clock with date, and full date on hover.
+[widget.clock]
+format         = "{:%H:%M  %d/%m}"
+tooltip_format = "{:%A, %d %B %Y}"
 
 # Graphical CPU and RAM meters in the top bar.
 [widget.cpu]
@@ -52,6 +57,19 @@ visualization = "graph"
 type          = "sysmon"
 stat          = "memory_used_pct"
 visualization = "graph"
+
+# CPU temperature (fanless box, worth watching).
+[widget.temp]
+type          = "sysmon"
+stat          = "cpu_temp"
+visualization = "text"
+
+# Kratos: one click opens the status panel (Noctalia can't poll a live dot).
+[widget.kratos]
+type    = "custom-button"
+glyph   = "server"
+tooltip = "Estado de Kratos"
+left    = "exec kitty --class deck-status deck status"
 
 # Music bars: only appear while something is playing.
 [widget.visualizador]
