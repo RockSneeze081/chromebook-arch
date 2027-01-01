@@ -28,6 +28,9 @@ else
   type_keys l s ret; sleep 1; type_keys n o e x i s t e ret; sleep 2; shot 2-caritas
   type_keys m u s i c a ret; sleep 8
   hmp "sendkey meta_l-q"; sleep 3; shot 3-escritorio-con-musica
+  # Preview of the cockpit startup mode (deck startup cockpit)
+  hmp "sendkey meta_l-ret"; sleep 4
+  type_keys d e c k spc s t a r t u p spc c o c k p i t ret; sleep 12; shot 3b-cockpit
   hmp "sendkey meta_l-spc"; sleep 4; shot 4-lanzador
   hmp "sendkey esc"; sleep 2
   hmp "sendkey meta_l-s"; sleep 4; shot 5-control

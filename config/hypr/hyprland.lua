@@ -7,7 +7,7 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("noctalia")
-  hl.exec_cmd("sh -c 'sleep 2; exec kitty --class deck-inicio deck hola'")
+  hl.exec_cmd("sh -c 'sleep 2; exec deck startup-apply'")
   -- La primera vez el tema aún no existe: se recarga cuando ya está creado.
   hl.exec_cmd("sh -c 'sleep 5; hyprctl reload'")
 end)
@@ -141,10 +141,10 @@ hl.window_rule({
   float = true, size = "980 660", center = true,
 })
 
--- La terminal del arranque deja ver el reloj y la esquina izquierda.
+-- The startup terminal (terminal mode) floats and shows the clock and the sticker.
 hl.window_rule({
-  name = "deck-inicio",
-  match = { class = "deck-inicio" },
+  name = "deck-float",
+  match = { class = "deck-float" },
   float = true, size = "860 470", move = "monitor_w-872 214",
 })
 
