@@ -24,16 +24,21 @@ if [[ $mode == acceso ]]; then
   type_keys p r u e b a semicolon ret
   sleep 30; shot acceso-dentro
 else
-  sleep 22; shot 1-escritorio
-  hmp "sendkey meta_l-ret"; sleep 5
-  type_keys l s ret; sleep 1; type_keys n o e x i s t e ret; sleep 2; shot 2-caritas
-  hmp "sendkey meta_l-k"; sleep 4; shot 3-estado
-  hmp "sendkey meta_l-q"; sleep 2
+  sleep 24; shot 1-escritorio
+  # Panels first, on a clean desktop (each closed before the next).
   hmp "sendkey meta_l-spc"; sleep 4; shot 4-lanzador
-  hmp "sendkey esc"; sleep 2
-  hmp "sendkey meta_l-s"; sleep 4; shot 5-control
-  hmp "sendkey esc"; sleep 2
-  hmp "sendkey meta_l-d"; sleep 4; shot 6-herramientas
-  hmp "sendkey esc"; sleep 2
-  hmp "sendkey meta_l-l"; sleep 6; shot 7-bloqueo
+  hmp "sendkey esc"; sleep 3
+  hmp "sendkey meta_l-s";   sleep 4; shot 5-control
+  hmp "sendkey esc"; sleep 3
+  hmp "sendkey meta_l-d";   sleep 4; shot 6-herramientas
+  hmp "sendkey esc"; sleep 1; hmp "sendkey meta_l-q"; sleep 3
+  # Kratos status panel (floating window).
+  hmp "sendkey meta_l-k";   sleep 5; shot 3-estado
+  hmp "sendkey meta_l-q"; sleep 3
+  # A brand-new terminal shows the Shiroko greeting; then a failing command.
+  hmp "sendkey meta_l-ret"; sleep 6
+  type_keys n o e x i s t e ret; sleep 2; shot 2-caritas
+  hmp "sendkey meta_l-q"; sleep 2
+  # Lock screen.
+  hmp "sendkey meta_l-l";   sleep 7; shot 7-bloqueo
 fi
