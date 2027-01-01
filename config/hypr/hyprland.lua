@@ -159,7 +159,7 @@ hl.window_rule({
 hl.window_rule({
   name = "deck-float",
   match = { class = "deck-float" },
-  float = true, size = "740 470", move = "monitor_w-772 170",
+  float = true, size = "740 470", move = "20 58",
 })
 
 hl.window_rule({ name = "ws1", match = { class = "deck-ws1" }, workspace = "1" })
