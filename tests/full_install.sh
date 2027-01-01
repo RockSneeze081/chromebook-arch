@@ -35,7 +35,6 @@ from PIL import Image
 h = os.path.expanduser("~")
 os.chdir(h)
 v = (0, 255, 0)
-Image.new("RGB", (394, 630), v).save("pegatina.png")
 Image.new("RGB", (600, 600), v).save("avatar.png")
 Image.new("RGB", (128, 128), v).save("cara.png")
 Image.new("RGB", (343, 640), v).save("boot.png")
@@ -45,7 +44,7 @@ f = Image.open(h + "/.local/share/deck/fondos/cerezo.png").convert("RGB").resize
 f.paste(v, (0, 453, 197, 768))
 f.save("acceso.png")
 with zipfile.ZipFile("personaje.zip", "w") as z:
-    for n in ("pegatina", "avatar", "cara", "acceso", "boot", "term", "status"):
+    for n in ("avatar", "cara", "acceso", "boot", "term", "status"):
         z.write(n + ".png")
         os.remove(n + ".png")
 PY

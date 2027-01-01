@@ -159,7 +159,7 @@ startup() {
 }
 
 # Places your character everywhere. The images are not in the repo: they come from
-# a .zip with pegatina.png, avatar.png, cara.png and acceso.png.
+# a .zip with avatar.png, cara.png, acceso.png (+ optional term/status/boot).
 personaje() {
   local zip=${1:-} dir=$HOME/.local/share/deck/personaje f tmp
   if [[ -z $zip ]]; then
@@ -168,11 +168,11 @@ personaje() {
   [[ -f $zip ]] || { echo "Cannot find personaje.zip. Download it, then run: deck character [file.zip]" >&2; exit 1; }
   tmp=$(mktemp -d)
   unzip -qo "$zip" -d "$tmp"
-  for f in pegatina avatar cara acceso; do
+  for f in avatar cara acceso; do
     [[ -f $tmp/$f.png ]] || { echo "The zip is missing $f.png" >&2; rm -rf "$tmp"; exit 1; }
   done
   mkdir -p "$dir"
-  cp "$tmp"/{pegatina,avatar,cara,acceso}.png "$dir/"
+  cp "$tmp"/{avatar,cara,acceso}.png "$dir/"
   # Optional extras: terminal greeting, status header, boot splash.
   for f in term status; do
     [[ -f $tmp/$f.png ]] && cp "$tmp/$f.png" "$dir/"

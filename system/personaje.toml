@@ -11,17 +11,3 @@ launcher_custom_image = "@DIR@/cara.png"
 
 [lockscreen]
 wallpaper = "@DIR@/acceso.png"
-
-[desktop_widgets]
-widget_order = ["pegatina", "clock", "date"]
-
-[desktop_widgets.widget.pegatina]
-type       = "sticker"
-cx         = 98.5
-cy         = 610.5
-box_width  = 197.0
-box_height = 315.0
-[desktop_widgets.widget.pegatina.settings]
-image_path = "@DIR@/pegatina.png"
-background = false
-shadow     = false
