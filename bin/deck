@@ -85,12 +85,20 @@ _startup_big() {
   if [[ -z $app ]]; then
     command -v claude-desktop >/dev/null 2>&1 && app=claude-desktop || app=firefox
   fi
+  if [[ $app == claude-desktop ]]; then
+    # Electron honours --class, so the deck-big window rule floats it reliably.
+    setsid -f claude-desktop --class deck-big >/dev/null 2>&1
+    return
+  fi
+  # Other apps (e.g. Firefox) can't set a class, so float the active window by hand.
   setsid -f "$app" >/dev/null 2>&1
-  # Wait for the window to appear, then float it centered so the wallpaper shows.
-  for _ in $(seq 15); do
+  local n=0
+  for _ in $(seq 30); do
     sleep 1
-    [[ $(hyprctl activewindow -j 2>/dev/null | grep -c '"class"') -gt 0 ]] && break
+    n=$(hyprctl activewindow -j 2>/dev/null | grep -c '"class"')
+    (( n > 0 )) && break
   done
+  (( n > 0 )) || return
   _hc togglefloating
   _hc resizeactive exact 82% 84%
   _hc centerwindow

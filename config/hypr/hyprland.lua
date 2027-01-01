@@ -143,6 +143,13 @@ hl.window_rule({
 })
 
 -- The startup terminal (terminal mode) floats and shows the clock and the sticker.
+-- Option B: the big startup window floats centered so the wallpaper shows.
+hl.window_rule({
+  name = "deck-big",
+  match = { class = "deck-big" },
+  float = true, size = "82% 84%", center = true,
+})
+
 hl.window_rule({
   name = "deck-status",
   match = { class = "deck-status" },
@@ -157,12 +164,6 @@ hl.window_rule({
 
 hl.window_rule({ name = "ws1", match = { class = "deck-ws1" }, workspace = "1" })
 hl.window_rule({ name = "ws3", match = { class = "deck-ws3" }, workspace = "3" })
-
-hl.window_rule({
-  name = "navegador-en-2",
-  match = { class = "^(firefox|org.mozilla.firefox)$" },
-  workspace = "2",
-})
 
 hl.layer_rule({
   name = "noctalia-no-anim",
