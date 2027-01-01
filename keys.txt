@@ -6,7 +6,7 @@
  Super Space     app launcher                  Super R              resize: arrows, Esc
  Super D         tool finder                   Super F              fullscreen
  Super B         browser                       Super V              float
- Super E         files                         Super J              toggle split
+ Super E         files                         Super J              make it the main one
  Super H         this cheat sheet              Super Q              close
  Super K         Kratos status                 Alt Tab              window switcher
 
