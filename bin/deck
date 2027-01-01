@@ -9,7 +9,7 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}/deck"
 # the choice is remembered for the next login too.
 
 _startup_kill() {
-  hyprctl dispatch closewindow "class:^(deck-float|deck-left|deck-top|deck-bot|deck-ws1|deck-ws3)$" >/dev/null 2>&1 || true
+  hyprctl dispatch closewindow "class:^(deck-float|deck-left|deck-top|deck-ws1|deck-ws3)$" >/dev/null 2>&1 || true
 }
 
 # Just a floating terminal on the right, over the clock and the sticker.
@@ -20,15 +20,13 @@ _startup_terminal() {
 # A cockpit on workspace 1: big terminal on the left, system + shell stacked right.
 # Windows are spawned with setsid (reliable) and tiled with preselect between them.
 _hc() { hyprctl dispatch "$@" >/dev/null 2>&1 || true; }
+# Two full-height panes: terminal on the left, live system monitor on the right.
+# Two panes tile side by side on their own, so no preselect is needed.
 _startup_cockpit() {
   _hc workspace 1
   setsid -f kitty --class deck-left deck hola >/dev/null 2>&1
   sleep 2
-  _hc layoutmsg preselect r
   setsid -f kitty --class deck-top btop >/dev/null 2>&1
-  sleep 2
-  _hc layoutmsg preselect d
-  setsid -f kitty --class deck-bot bash >/dev/null 2>&1
 }
 
 # One workspace per task: 1 terminal, 2 browser, 3 tools. Workspaces set by rules.
@@ -55,7 +53,11 @@ startup() {
   case $want in
     cockpit|workspaces|terminal)
       echo "$want" >"$STATE/startup"
+      local self
+      self=$(hyprctl activewindow -j 2>/dev/null | sed -n 's/.*"address": "\(0x[0-9a-f]*\)".*/\1/p' | head -1)
       _startup_kill; sleep 0.3; startup_apply
+      # Drop the terminal this command was typed in, so only the new layout remains.
+      [[ -n $self ]] && { sleep 2; _hc closewindow "address:$self"; }
       echo "Startup mode: $want" ;;
     *)
       echo "Startup mode: $(cat "$STATE/startup" 2>/dev/null || echo terminal)"
