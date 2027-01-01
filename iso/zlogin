@@ -1,0 +1,15 @@
+# Deck live ISO: connect WiFi, then launch the installer automatically.
+loadkeys es 2>/dev/null
+clear
+print -P "%F{magenta}%BArch para el Chromebook 300e%b%f"
+print "Vamos a instalar. Primero conecta a tu WiFi.\n"
+until curl -fsS -m 5 https://archlinux.org >/dev/null 2>&1; do
+  read "s?WiFi name: "
+  read -s "p?WiFi password: "
+  print ""
+  iwctl --passphrase "$p" station wlan0 connect "$s" >/dev/null 2>&1
+  print "Conectando..."
+  sleep 8
+done
+print -P "%F{green}WiFi conectado.%f\n"
+bash /root/deck/install.sh
