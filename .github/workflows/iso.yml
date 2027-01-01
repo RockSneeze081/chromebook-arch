@@ -18,12 +18,12 @@ jobs:
             cd /repo
             cp -r install.sh config system bin packages tools.tsv keys.txt README.md /tmp/profile/airootfs/root/deck/
             cp iso/zlogin /tmp/profile/airootfs/root/.zlogin
-            sed -i "s/^iso_name=.*/iso_name=\"deck\"/; s/^iso_label=.*/iso_label=\"DECK\"/" /tmp/profile/profiledef.sh
+            sed -i "s/^iso_name=.*/iso_name=\"shirokos\"/; s/^iso_label=.*/iso_label=\"SHIROKOS\"/" /tmp/profile/profiledef.sh
             mkarchiso -v -w /tmp/work -o /tmp/out /tmp/profile
-            mkdir -p /repo/out && cp /tmp/out/*.iso /repo/out/deck.iso
+            mkdir -p /repo/out && cp /tmp/out/*.iso /repo/out/ShirokOS.iso
             ls -lh /repo/out/'
       - name: Publish
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release delete iso -y --cleanup-tag 2>/dev/null || true
-          gh release create iso out/deck.iso -t "Deck ISO" -n "ISO auto-instalable del Chromebook. Arranca y sigue las preguntas." 
+          gh release create iso out/ShirokOS.iso -t "ShirokOS" -n "ISO auto-instalable del Chromebook. Arranca y sigue las preguntas." 
