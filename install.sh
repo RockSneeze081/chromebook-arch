@@ -37,7 +37,7 @@ EXTRA=(
   # Desktop, all keyboard-driven
   firefox firefox-i18n-es-es yazi neovim fastfetch btop cava mpv imv starship fzf fd ripgrep
   papirus-icon-theme spotify-launcher
-  bash-completion unzip wget openssh wiremix bluetui
+  bash-completion unzip wget openssh wiremix bluetui tailscale iputils
   noto-fonts-emoji power-profiles-daemon iio-sensor-proxy
   # Flipper, microcontrollers and buses
   qflipper esptool platformio-core arduino-cli python-pipx picocom openocd
@@ -303,7 +303,7 @@ CONF
   [[ -f $MNT/boot/intel-ucode.img ]] || sed -i '/intel-ucode/d' "$MNT/boot/loader/entries/arch.conf"
   [[ -f $MNT/boot/vmlinuz-linux && -f $MNT/boot/initramfs-linux.img ]] || die "Falta el kernel en /boot."
 
-  run systemctl enable NetworkManager bluetooth keyd greetd systemd-timesyncd fstrim.timer systemd-boot-update
+  run systemctl enable NetworkManager bluetooth keyd greetd systemd-timesyncd fstrim.timer systemd-boot-update tailscaled
 }
 
 # Hand the Wi-Fi networks used during install over to NetworkManager.

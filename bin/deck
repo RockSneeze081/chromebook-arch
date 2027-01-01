@@ -4,6 +4,56 @@ set -euo pipefail
 
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/deck"
 
+# ---- Status panel ----------------------------------------------------------
+# Compact system + Kratos status that fits any pane. Used by the cockpit and
+# available as "deck status". Configure the server in ~/.config/deck/kratos.conf.
+
+_status_url() { # name url
+  local code
+  code=$(curl -s -o /dev/null -w '%{http_code}' -m 3 "$2" 2>/dev/null || true)
+  if [[ $code == 2* || $code == 3* ]]; then
+    printf '  \033[36m%-8s\033[0m\033[32mup\033[0m\n' "$1"
+  else
+    printf '  \033[36m%-8s\033[0m\033[31mdown\033[0m\n' "$1"
+  fi
+}
+
+status() {
+  local conf=$HOME/.config/deck/kratos.conf host
+  # shellcheck source=/dev/null
+  [[ -f $conf ]] && . "$conf"
+  host=${KRATOS_HOST:-kratos}
+  while :; do
+    clear
+    printf '  \033[1;35m%s\033[0m\n\n' "$(date '+%H:%M   %a %d %b' 2>/dev/null)"
+    printf '  \033[36m%-8s\033[0m%s\n' uptime "$(uptime -p 2>/dev/null | sed 's/^up //')"
+    printf '  \033[36m%-8s\033[0m%s\n' load   "$(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null)"
+    printf '  \033[36m%-8s\033[0m%s\n' ram    "$(free -h 2>/dev/null | awk '/Mem:/{print $3" / "$2}')"
+    printf '  \033[36m%-8s\033[0m%s\n' disk   "$(df -h / 2>/dev/null | awk 'NR==2{print $3" / "$2"  ("$5")"}')"
+    echo
+    if command -v tailscale >/dev/null 2>&1; then
+      if tailscale status >/dev/null 2>&1; then
+        printf '  \033[36m%-8s\033[0m\033[32mup\033[0m\n' tailscale
+      else
+        printf '  \033[36m%-8s\033[0m\033[33mdown\033[0m\n' tailscale
+      fi
+    fi
+    if [[ -n ${KRATOS_URL:-} ]]; then
+      _status_url kratos "$KRATOS_URL"
+    elif ping -c1 -W1 "$host" >/dev/null 2>&1; then
+      printf '  \033[36m%-8s\033[0m\033[32mup\033[0m  (%s)\n' kratos "$host"
+    else
+      printf '  \033[36m%-8s\033[0m\033[31mdown\033[0m (%s)\n' kratos "$host"
+    fi
+    if [[ -n ${KRATOS_SERVICES:-} ]]; then
+      while IFS='|' read -r name url; do
+        name=${name## }; [[ -n $name && -n $url ]] && _status_url "$name" "$url"
+      done <<<"$KRATOS_SERVICES"
+    fi
+    sleep 5
+  done
+}
+
 # ---- Startup layouts -------------------------------------------------------
 # What opens right after login. Switch any time with "deck startup <mode>";
 # the choice is remembered for the next login too.
@@ -25,7 +75,7 @@ _hc() { hyprctl dispatch "$@" >/dev/null 2>&1 || true; }
 _spawn_cockpit() {
   setsid -f kitty --class deck-left deck hola >/dev/null 2>&1
   sleep 2
-  setsid -f kitty --class deck-top btop >/dev/null 2>&1
+  setsid -f kitty --class deck-top deck status >/dev/null 2>&1
 }
 _startup_cockpit() { _hc workspace 1; _spawn_cockpit; }
 
@@ -184,9 +234,10 @@ case ${1:-} in
   character|personaje) personaje "${2:-}" ;;
   startup)   startup "${2:-}" ;;
   startup-apply) startup_apply ;;
+  status)  status ;;
   hola)    hola ;;
   audio)   cd /opt/deck/audio && sudo ./setup-audio ;;
   wifi)    wifi ;;
   flipper) flipper ;;
-  *) printf 'deck tools [text]                    find and open a tool\ndeck keys                            shortcut cheat sheet\ndeck character [file.zip]            install your character images\ndeck startup [auto|cockpit|workspaces|terminal]  what opens after login\ndeck wifi                            guide to start auditing WiFi\ndeck audio                           re-run the sound fix\ndeck flipper                         open the Flipper console\n' ;;
+  *) printf 'deck tools [text]                    find and open a tool\ndeck keys                            shortcut cheat sheet\ndeck character [file.zip]            install your character images\ndeck startup [auto|cockpit|workspaces|terminal]  what opens after login\ndeck status                          system + Kratos status panel\ndeck wifi                            guide to start auditing WiFi\ndeck audio                           re-run the sound fix\ndeck flipper                         open the Flipper console\n' ;;
 esac
