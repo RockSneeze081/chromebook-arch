@@ -381,6 +381,7 @@ install_desktop() {
     "$SRC/system/personaje.toml" "$share/"
   install_look "$share"
   install -Dm644 "$SRC/system/firefox-policies.json" "$MNT/etc/firefox/policies/policies.json"
+  install -Dm644 "$SRC/system/logind-lid.conf" "$MNT/etc/systemd/logind.conf.d/10-lid.conf"
   # shellcheck disable=SC2016
   echo 'source ~/.local/share/deck/prompt.bash' >>"$home/.bashrc"
   install -Dm755 "$SRC/bin/deck" "$MNT/usr/local/bin/deck"
