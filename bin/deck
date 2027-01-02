@@ -177,6 +177,11 @@ personaje() {
   for f in term status; do
     [[ -f $tmp/$f.png ]] && cp "$tmp/$f.png" "$dir/"
   done
+  # Optional rotation set for the terminal greeting (personaje/term/*.png).
+  if [[ -d $tmp/term ]]; then
+    rm -rf "$dir/term"
+    cp -r "$tmp/term" "$dir/term"
+  fi
   if [[ -f $tmp/boot.png ]]; then
     echo "Updating the boot splash (needs your password, rebuilds the initramfs)."
     sudo install -m644 "$tmp/boot.png" /usr/share/plymouth/themes/deck/shiroko.png

@@ -18,9 +18,20 @@ starship_precmd_user_func=_carita
 eval "$(starship init bash)"
 
 # Shiroko greeting in new terminals (not the startup one, which shows fastfetch).
-if [[ $- == *i* && -z ${DECK_GREETED:-} && -n ${KITTY_WINDOW_ID:-} ]] \
-   && [[ -f ~/.local/share/deck/personaje/term.png ]] && command -v kitten >/dev/null 2>&1; then
-  kitten icat --align left ~/.local/share/deck/personaje/term.png 2>/dev/null
-  _g=('(=^･ω･^=)' '(≧▽≦)' '(｡•ᴗ•｡)' '(・ω・)ノ')
-  printf '  \033[38;5;218m%s\033[0m\n\n' "${_g[RANDOM % ${#_g[@]}]}"
+# Picks a random image from personaje/term/ (the rotation set), or term.png.
+_pdir=~/.local/share/deck/personaje
+if [[ $- == *i* && -z ${DECK_GREETED:-} && -n ${KITTY_WINDOW_ID:-} ]] && command -v kitten >/dev/null 2>&1; then
+  _img=""
+  if [[ -d $_pdir/term ]]; then
+    _pics=("$_pdir"/term/*.png)
+    [[ -e ${_pics[0]} ]] && _img=${_pics[RANDOM % ${#_pics[@]}]}
+  fi
+  [[ -z $_img && -f $_pdir/term.png ]] && _img=$_pdir/term.png
+  if [[ -n $_img ]]; then
+    kitten icat --align left "$_img" 2>/dev/null
+    _g=('(=^･ω･^=)' '(≧▽≦)' '(｡•ᴗ•｡)' '(・ω・)ノ')
+    printf '  \033[38;5;218m%s\033[0m\n\n' "${_g[RANDOM % ${#_g[@]}]}"
+  fi
+  unset _img _pics
 fi
+unset _pdir
